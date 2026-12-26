@@ -3,11 +3,14 @@
 // Hamza builds up reviews), so regular prices are even numbers and sale prices are whole dollars.
 // Regular prices: the pricing report "Freelance gig pricing for new sellers" (Dec 2026) for the
 // original 13 packages; the four advanced website packages were checked against Fiverr, Upwork
-// and freelancer rate guides on 2026-12-26. Work is all written and async: no calls.
+// and freelancer rate guides on 2026-12-26. The three video packages (AI video editing, podcasts,
+// animated explainers) replaced the old ones on 2026-12-26, priced from Fiverr listings that day at
+// the low end for a new seller. Work is all written and async: no calls.
 //
 // Every package has a stable code (WEB-02) and every tier a full code (WEB-02-S), so a client can
 // quote one code and Hamza knows the scope and price at once. The code also works as a link:
-// /services#WEB-02-S opens that package on that tier.
+// /services#WEB-02-S opens that package on that tier. VID-01 to VID-03 were given to the new video
+// packages one day after launch; from here on, codes are never reused.
 
 export const DISCOUNT = 0.5;
 export const TIER_LETTERS = ["B", "S", "P"] as const;
@@ -24,7 +27,7 @@ export type Tier = {
 
 export type Gig = {
   id: string;
-  /** stable package code, e.g. "WEB-02"; never reuse or renumber */
+  /** stable package code, e.g. "WEB-02"; never reuse or renumber it */
   code: string;
   title: string;
   blurb: string;
@@ -44,44 +47,48 @@ const days = (n: number) => `${n}-day delivery`;
 const rev = (n: number) => `${n} revision${n === 1 ? "" : "s"}`;
 
 const webNote = "I direct the design and build the code with AI coding tools; every page is tested on real phones. You own the code.";
+const videoNote = "I edit with Claude Code: it runs the cuts, captions and exports from my instructions, and I watch every edit before you get it.";
 
 const categoryList: Category[] = [
   {
     id: "video",
-    label: "Video editing",
+    label: "AI video editing",
     gigs: [
       {
-        id: "youtube-editing",
+        id: "ai-video-editing",
         code: "VID-01",
-        title: "YouTube video editing",
-        blurb: "Long-form edits from your footage, paced to keep people watching.",
-        proof: "7 reviews from my Fiverr video clients, below",
+        title: "AI video editing with Claude Code",
+        blurb: "YouTube videos and talking heads cut, captioned and paced, with Claude Code doing the heavy lifting.",
+        proof: "7 reviews from my Fiverr video-editing clients, below",
+        note: videoNote,
         tiers: [
-          { name: "Basic", price: 30, summary: "Up to 5 minutes, finished", includes: ["Cuts and pacing", "Color correction", "Music", "MP4 export"], delivery: days(2), revisions: rev(1) },
-          { name: "Standard", price: 60, summary: "Up to 10 minutes, finished", includes: ["Everything in Basic", "Captions", "Audio cleanup and sound effects", "Text callouts"], delivery: days(3), revisions: rev(2) },
-          { name: "Premium", price: 150, summary: "Up to 20 minutes, finished", includes: ["Everything in Standard", "Motion graphics and B-roll", "A thumbnail", "3 Shorts cut from the video", "Project files"], delivery: days(6), revisions: rev(3) },
+          { name: "Basic", price: 30, summary: "Up to 10 minutes, finished", includes: ["Silences, mistakes and filler words cut", "Captions", "Music", "MP4 export"], delivery: days(2), revisions: rev(1) },
+          { name: "Standard", price: 70, summary: "Up to 20 minutes, finished", includes: ["Everything in Basic", "Zooms and text callouts", "B-roll and audio cleanup", "2 vertical Shorts cut from it"], delivery: days(3), revisions: rev(2) },
+          { name: "Premium", price: 160, summary: "Up to 40 minutes, finished", includes: ["Everything in Standard", "5 vertical Shorts instead of 2", "A thumbnail", "YouTube chapters and description"], delivery: days(5), revisions: rev(3) },
         ],
       },
       {
-        id: "short-form",
+        id: "podcast-editing",
         code: "VID-02",
-        title: "Shorts, Reels and TikToks",
-        blurb: "Vertical clips with a strong hook, animated captions and quick zooms.",
+        title: "Podcast editing",
+        blurb: "Audio or video podcasts cleaned up, tightened and ready for Spotify and YouTube.",
+        note: videoNote,
         tiers: [
-          { name: "Basic", price: 20, summary: "1 vertical clip, up to 60 seconds", includes: ["Hook-first cut", "Animated captions", "Music and zooms"], delivery: days(2), revisions: rev(1) },
-          { name: "Standard", price: 70, summary: "5 clips, up to 60 seconds each", includes: ["Cut from one long video or up to 30 minutes of raw footage", "Animated captions", "Music and zooms"], delivery: days(3), revisions: rev(2) },
-          { name: "Premium", price: 150, summary: "12 clips, up to 60 seconds each", includes: ["Everything in Standard", "A reusable caption style in your brand colors"], delivery: days(5), revisions: rev(3) },
+          { name: "Basic", price: 40, summary: "1 audio episode, up to 30 minutes", includes: ["Noise cleanup and level matching", "Mistakes and long pauses cut", "Intro and outro added", "MP3 export"], delivery: days(2), revisions: rev(1) },
+          { name: "Standard", price: 90, summary: "1 audio or video episode, up to 60 minutes", includes: ["Everything in Basic", "Filler words cut", "Multi-camera video edit", "Captions"], delivery: days(3), revisions: rev(2) },
+          { name: "Premium", price: 180, summary: "1 video episode, up to 90 minutes", includes: ["Everything in Standard", "3 vertical clips with captions", "Show notes and timestamps", "A thumbnail"], delivery: days(5), revisions: rev(3) },
         ],
       },
       {
-        id: "stream-highlights",
+        id: "animated-explainer",
         code: "VID-03",
-        title: "Gaming and stream highlights",
-        blurb: "I watch the stream, keep the best moments and make them land.",
+        title: "Animated explainer videos",
+        blurb: "Short motion-graphics videos that explain your product or idea in plain words.",
+        note: videoNote,
         tiers: [
-          { name: "Basic", price: 24, summary: "Up to 8 minutes from up to 2 hours of stream", includes: ["Best moments", "Zooms and captions", "Meme sound effects"], delivery: days(3), revisions: rev(1) },
-          { name: "Standard", price: 50, summary: "Up to 12 minutes from up to 4 hours", includes: ["Everything in Basic", "Intro and outro", "1 vertical clip"], delivery: days(4), revisions: rev(2) },
-          { name: "Premium", price: 100, summary: "Up to 20 minutes from up to 6 hours", includes: ["Everything in Standard", "A thumbnail", "3 vertical clips"], delivery: days(6), revisions: rev(3) },
+          { name: "Basic", price: 80, summary: "A 30-second video", includes: ["Script polished from your notes", "Animated text, icons and charts", "Music", "1080p MP4"], delivery: days(4), revisions: rev(1) },
+          { name: "Standard", price: 180, summary: "A 60-second video", includes: ["Everything in Basic", "Script written for you", "AI voiceover, or your own recording", "Logo animation"], delivery: days(6), revisions: rev(2) },
+          { name: "Premium", price: 300, summary: "A 90-second video", includes: ["Everything in Standard", "Captions", "Vertical and square versions for social media"], delivery: days(8), revisions: rev(3) },
         ],
       },
     ],
