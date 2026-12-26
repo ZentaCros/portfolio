@@ -40,7 +40,7 @@ export const socials = {
 export const nav = [
   { href: "/research", label: "Research", blurb: "Two studies on what happens when a model meets data from somewhere new." },
   { href: "/projects", label: "Projects", blurb: "Apps you can open, and the data and analytics work behind them." },
-  { href: "/websites", label: "Websites", blurb: "Six live concept sites for local businesses, plus my audit script." },
+  { href: "/websites", label: "Websites", blurb: "Seven live concept sites for local businesses, plus my audit script." },
   { href: "/services", label: "Services", blurb: "Fixed-price packages, 50% off for now, and reviews from my Fiverr clients." },
   { href: "/about", label: "About", blurb: "Background, experience, the tools I use, and life off the clock." },
   { href: "/contact", label: "Contact", blurb: "Email, LinkedIn, GitHub and the rest. Based in Gujranwala." },
@@ -160,6 +160,7 @@ export const concepts = [
   { slug: "stillwater", name: "Stillwater Stoneworks", style: "Magazine serif, an arched photo and a patio mosaic" },
   { slug: "ironside", name: "Ironside Septic", style: "Tap a symptom and a cutaway shows the part to check" },
   { slug: "summitpines", name: "Summit Pines Tree Service", style: "National-park poster with a trail of six jobs" },
+  { slug: "kestrel", name: "Kestrel GPU Lab", style: "Bright lab look, probe-shaped buttons and a monitor that shows the fault" },
 ];
 
 export const timeline = [

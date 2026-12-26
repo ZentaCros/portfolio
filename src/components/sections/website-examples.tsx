@@ -3,7 +3,30 @@ import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import { concepts } from "@/data/site";
 
-/** The six live concept sites, shown inside the Websites tab on the Services page. */
+/** Fills the empty cells after the last concept (2 columns on small screens, 3 on large). */
+function MoreConceptsCell({ count }: { count: number }) {
+  const emptySmall = (2 - (count % 2)) % 2;
+  const emptyLarge = (3 - (count % 3)) % 3;
+  if (!emptySmall && !emptyLarge) return null;
+  const visibility = `hidden ${emptySmall ? "sm:flex" : "sm:hidden"} ${emptyLarge ? "lg:flex" : "lg:hidden"}`;
+  return (
+    <li className={`${visibility} ${emptyLarge === 2 ? "lg:col-span-2" : ""}`}>
+      <Link
+        href="/websites"
+        className="group relative flex w-full flex-col justify-end gap-2 overflow-hidden rounded-2xl border border-dashed border-line-strong p-6 transition-colors hover:border-accent"
+      >
+        <span aria-hidden="true" className="grid-bg pointer-events-none absolute inset-0" />
+        <span className="label relative !text-accent-ink">Like one of these?</span>
+        <span className="relative font-display text-[1.25rem] leading-tight text-fg">See them on a phone, and how they were made</span>
+        <span className="relative inline-flex items-center gap-1 text-xs font-semibold text-accent-ink">
+          Open the Websites page <ArrowUpRight className="size-3.5" />
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+/** The live concept sites, shown inside the Websites tab on the Services page. */
 export function WebsiteExamples() {
   return (
     <div className="mt-8 rounded-[1.5rem] border border-line bg-bg-2/70 p-5 sm:p-7">
@@ -11,7 +34,7 @@ export function WebsiteExamples() {
         <div>
           <p className="label">Examples</p>
           <h3 className="wdth-mid mt-2 font-display text-[clamp(1.3rem,2.2vw,1.75rem)] leading-tight">
-            Six live concept sites I designed
+            Seven live concept sites I designed
           </h3>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
             Open any of them, on your phone too. The business names, phone numbers and reviews are samples, and the photos
@@ -54,6 +77,7 @@ export function WebsiteExamples() {
             </a>
           </li>
         ))}
+        <MoreConceptsCell count={concepts.length} />
       </ul>
     </div>
   );

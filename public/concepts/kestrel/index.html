@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel GPU Lab | Concept design</title>
+<meta name="description" content="Kestrel GPU Lab (fictional): graphics card repair, reballing and diagnostics.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#eef0ed">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lab:#eef0ed; --bench:#fbfcfa; --ink:#14181a; --soft:#4b5456; --line:#cdd3cd;
+  --mat:#1c2123; --mat2:#2a3134; --red:#cf2318; --lcd:#c3cfb2; --lcdink:#1d2818; --lime:#a6d930;
+  --head:"Chakra Petch",sans-serif; --body:"Hanken Grotesk",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--lab);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+img,canvas,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4.4vw,2.9rem);font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.w{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.note{background:var(--ink);color:#fff;text-align:center;font-size:.85rem;padding:.5rem 1rem}
+
+/* header */
+header{background:var(--mat);color:#fff}
+.top{display:flex;align-items:center;gap:1.5rem;padding:.7rem 0}
+.logo{font:700 1.3rem/1 var(--head);letter-spacing:.02em;text-decoration:none;white-space:nowrap}.logo span{color:var(--lime)}
+.top nav{margin-left:auto;display:flex;gap:1.5rem;font-weight:500;font-size:.98rem}
+.top nav a{text-decoration:none;padding:.4rem 0}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.open{font-size:.92rem;display:flex;align-items:center;gap:.5rem;white-space:nowrap}
+.open i{width:.6rem;height:.6rem;border-radius:50%;background:#8b9396}
+.open.on i{background:var(--lime);box-shadow:0 0 8px var(--lime)}
+
+/* probe buttons: a handle with a metal tip */
+.probe{position:relative;display:inline-flex;align-items:center;gap:.6rem;margin-right:26px;padding:.85rem 1.35rem;border:0;border-radius:999px 10px 10px 999px;background:var(--red);color:#fff;font:700 1.02rem/1.2 var(--body);text-decoration:none;cursor:pointer;transition:transform .15s}
+.probe::after{content:"";position:absolute;left:100%;top:50%;width:24px;height:6px;margin-top:-3px;background:linear-gradient(#f2f4f2,#8e979a);clip-path:polygon(0 0,62% 0,100% 50%,62% 100%,0 100%);transition:width .15s}
+.probe.blk{background:var(--ink)}
+.probe:hover{transform:translateX(3px)}
+.probe svg{width:1.2em;height:1.2em;flex:none}
+
+/* hero */
+.hero{padding:clamp(2rem,5vw,4rem) 0 clamp(2.5rem,6vw,5rem);overflow:hidden}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(2rem,4vw,3.6rem);align-items:center}
+h1{font-size:clamp(2.6rem,6.3vw,4.7rem);font-weight:700;letter-spacing:-.025em;line-height:1}
+h1 span{display:block;color:var(--red)}
+.lead{font-size:1.18rem;color:var(--soft);margin:1.3rem 0 1.7rem;max-width:33em}
+.btns{display:flex;flex-wrap:wrap;gap:.9rem .4rem}
+.lcd{display:inline-flex;align-items:center;gap:.9rem;margin-top:1.9rem;background:var(--lcd);color:var(--lcdink);border:7px solid var(--mat);border-radius:12px;padding:.45rem 1rem;box-shadow:inset 0 2px 7px #0004;text-decoration:none}
+.lcd b{font:700 2.3rem/1 var(--head)}
+.lcd span{font-size:.92rem;line-height:1.25;font-weight:500}
+
+/* monitor */
+.mon{background:var(--mat);border-radius:14px;padding:12px 12px 0;position:relative}
+.mon canvas{width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:4px}
+.monbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#c6cdca;font-size:.9rem;padding:.55rem .3rem .65rem}
+.monbar button{background:var(--mat2);color:#fff;border:1px solid #566064;border-radius:7px;font:500 .92rem var(--body);padding:.45rem .8rem;cursor:pointer}
+.monbar button:hover{background:#3a4448}
+.stand{width:24%;height:22px;margin:0 auto;background:linear-gradient(#111,#33393b)}
+.foot{width:46%;height:8px;margin:0 auto 1.2rem;background:var(--mat);border-radius:6px 6px 0 0}
+.pick{font:600 1.15rem var(--head);margin-bottom:.7rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips button{background:var(--bench);border:1.5px solid var(--line);border-radius:8px;color:var(--ink);font:500 .98rem var(--body);padding:.55rem .85rem;cursor:pointer}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.diag{margin-top:1rem;min-height:7.4em;max-width:38em}
+.diag q{display:block;margin-top:.55rem;font-weight:500}
+.diag small,.by{color:var(--soft);font-size:.93rem}
+
+/* lab */
+.lab{background:var(--mat);color:#fff;padding:clamp(3rem,7vw,5.5rem) 0}
+.labh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.2rem 3rem;align-items:end;margin-bottom:2rem}
+.labh p{color:#c6cdca}
+.pics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.pics figure{margin:0;position:relative;overflow:hidden;border-radius:6px;background:var(--mat2)}
+.pics img{width:100%;height:100%;object-fit:cover}
+.pics .a{grid-column:span 4;aspect-ratio:16/10}
+.pics .b{grid-column:span 2}
+.pics .c{grid-column:span 2;aspect-ratio:4/3}
+.pics figcaption{position:absolute;left:10px;bottom:10px;background:#0d1112d9;padding:.25rem .65rem;border-radius:5px;font-size:.88rem}
+
+/* repaired list */
+.done{padding:clamp(3rem,7vw,5.5rem) 0}
+.dh{max-width:42em;margin-bottom:2rem}
+.dh p{color:var(--soft);margin-top:.8rem}
+.rows{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.rows li{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr) auto;gap:.3rem 2rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--line)}
+.rows b{font:700 1.45rem/1.1 var(--head)}
+.rows q{font-size:1.08rem}
+.rows .by{white-space:nowrap}
+
+/* pay after */
+.pay{background:var(--lcd);color:var(--lcdink);padding:clamp(3rem,7vw,5rem) 0}
+.pay blockquote{margin:0;font:600 clamp(1.5rem,3.7vw,2.6rem)/1.22 var(--head);max-width:24em;text-wrap:balance}
+.pay .by{color:inherit;margin-top:1rem;font-size:1rem}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 3rem;margin-top:2.4rem;padding-top:1.6rem;border-top:2px solid #1d281844}
+.two q{font-weight:500}
+.two .by{margin-top:.4rem}
+
+/* services + steps */
+.svc{padding:clamp(3rem,7vw,5.5rem) 0}
+.sg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem)}
+.sg dl{margin:1.6rem 0 0}
+.sg dt{font:600 1.25rem/1.2 var(--head);margin-top:1.25rem}
+.sg dd{margin:.25rem 0 0;color:var(--soft)}
+.steps{background:var(--bench);border:1px solid var(--line);border-radius:14px;padding:clamp(1.4rem,3vw,2.2rem);align-self:start}
+.steps h2{font-size:1.65rem}
+.steps ol{margin:1.2rem 0 0;padding:0 0 0 1.3rem}
+.steps li{margin-top:.9rem;padding-left:.35rem}
+.steps li::marker{font:700 1.05rem var(--head);color:var(--red)}
+
+/* message builder */
+.ask{background:var(--mat);color:#fff;padding:clamp(3rem,7vw,5.5rem) 0}
+.ag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.ask .sub{color:#c6cdca;margin:.8rem 0 1.6rem}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+label,legend{display:block;font-weight:500;margin:0 0 .35rem;padding:0}
+.f{margin-bottom:1.15rem}
+input[type=text],select,textarea{width:100%;background:#fff;color:var(--ink);border:2px solid transparent;border-radius:8px;padding:.75rem .85rem;font:400 1.05rem var(--body)}
+textarea{min-height:5.2em;resize:vertical}
+.rad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.rad label{display:flex;gap:.6rem;align-items:center;background:var(--mat2);border-radius:8px;padding:.7rem .8rem;margin:0;cursor:pointer}
+.rad input{accent-color:var(--lime);width:1.1rem;height:1.1rem;flex:none;margin:0}
+.chat{background:#e6ddd3;color:#111b21;border-radius:14px;padding:1.1rem;position:sticky;top:1rem}
+.chat h3{font-size:1.05rem;margin-bottom:.9rem;color:#38424a}
+.bub{background:#d9fdd3;border-radius:10px 0 10px 10px;margin-left:8%;padding:.75rem .9rem;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.chat .probe{margin-top:1.1rem}
+.chat small{display:block;margin-top:.9rem;color:#46525a;font-size:.92rem}
+
+/* visit */
+.visit{padding:clamp(3rem,7vw,5.5rem) 0}
+.vg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem 4rem;align-items:center}
+.vg img{border-radius:10px;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.visit address{font-style:normal;font-size:1.15rem;margin:1.1rem 0}
+.visit table{border-collapse:collapse;margin-bottom:1.5rem}
+.visit td{padding:.3rem 1.6rem .3rem 0}
+.visit td+td{font-weight:700}
+footer{border-top:1px solid var(--line);padding:1.6rem 0 5.5rem;color:var(--soft);font-size:.95rem}
+footer .w{display:flex;flex-wrap:wrap;gap:.5rem 2rem}
+
+.bar{position:fixed;left:14px;bottom:18px;z-index:5;transition:opacity .2s,transform .2s,visibility .2s}
+.bar.off{opacity:0;visibility:hidden;transform:translateY(12px)}
+.bar .probe{box-shadow:0 6px 20px #0005}
+@media (min-width:861px){.bar{display:none}}
+
+@media (max-width:860px){
+  .top nav{display:none}.open{margin-left:auto}
+  .hg,.labh,.sg,.ag,.vg{grid-template-columns:minmax(0,1fr)}
+  .pics .a,.pics .b{grid-column:span 6}.pics .b{aspect-ratio:4/3}
+  .pics .c{aspect-ratio:3/4}
+  .pics figcaption{left:6px;bottom:6px;font-size:.8rem;padding:.2rem .45rem}
+  .rows li{grid-template-columns:minmax(0,1fr)}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .chat{position:static}
+  .diag{min-height:9.5em}
+}
+@media (max-width:460px){
+  .rad{grid-template-columns:minmax(0,1fr)}
+  .probe{padding:.85rem 1.1rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="note"><b>Concept design</b> by Hamza Azeem for a fictional business. Names, numbers and reviews are samples; photos from Unsplash. <a href="/websites" style="color:inherit;text-decoration:underline">Back to the portfolio</a></p>
+
+<header><div class="w top">
+  <a class="logo" href="#top" aria-label="Kestrel GPU Lab, top of page">Kestrel <span>GPU Lab</span></a>
+  <nav aria-label="Main"><a href="#lab">The lab</a><a href="#repairs">Repairs</a><a href="#services">Services</a><a href="#visit">Visit</a></nav>
+  <span class="open" id="open"><i></i><span>Mon to Sat, 11 AM to 7 PM</span></span>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="w hg">
+  <div>
+    <h1>Told your GPU is dead? <span>Ask us first.</span></h1>
+    <p class="lead">Graphics card repair, reballing and fault finding in Maple Ridge. Bring your card to the shop, or send it by courier.</p>
+    <div class="btns" id="maincta">
+      <a class="probe" href="#ask">Describe the fault</a>
+      <a class="probe blk" href="tel:+15555550171">(555) 555-0171</a>
+    </div>
+    <a class="lcd" href="#repairs"><b>4.8</b><span>out of 5, from<br>60 sample reviews</span></a>
+  </div>
+  <div>
+    <div class="mon">
+      <canvas id="scr" width="960" height="540" role="img" aria-label="A monitor showing the chosen graphics card fault"></canvas>
+      <div class="monbar"><span id="state">Showing: artifacts</span><button type="button" id="heal">Show it healthy</button></div>
+    </div>
+    <div class="stand"></div><div class="foot"></div>
+    <p class="pick" id="pl">What is your screen doing?</p>
+    <div class="chips" role="group" aria-labelledby="pl" id="chips"></div>
+    <div class="diag" id="diag" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="lab" id="lab"><div class="w">
+  <div class="labh"><h2>This is where your card gets opened</h2>
+  <p>A proper electronics lab in Foundry Arcade, with a microscope, hot air station and bench power supplies, kept as clean as the cards that leave it.</p></div>
+  <div class="pics">
+    <figure class="a"><img src="https://images.unsplash.com/photo-1640955785023-1854685dae05?auto=format&fit=crop&w=1400&q=80" width="1360" height="765" alt="Tweezers placing a small chip on a green circuit board"><figcaption>Chip-level work</figcaption></figure>
+    <figure class="b"><img loading="lazy" src="https://images.unsplash.com/photo-1742989667140-c69adadf556b?auto=format&fit=crop&w=1000&q=80" width="1024" height="768" alt="Two technicians at a repair bench lined with parts drawers"><figcaption>The workshop</figcaption></figure>
+    <figure class="c"><img loading="lazy" src="https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?auto=format&fit=crop&w=800&q=80" width="768" height="1024" alt="A multimeter beside a breadboard full of wires"><figcaption>Testing</figcaption></figure>
+    <figure class="c"><img loading="lazy" src="https://images.unsplash.com/photo-1562568068-7a90cf9e499d?auto=format&fit=crop&w=800&q=80" width="768" height="1024" alt="A soldering iron on a circuit board"><figcaption>Soldering</figcaption></figure>
+    <figure class="c"><img loading="lazy" src="https://images.unsplash.com/photo-1782703495492-e649d483c14c?auto=format&fit=crop&w=800&q=80" width="768" height="1024" alt="A circuit board held in clamps"><figcaption>In the clamps</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="done" id="repairs"><div class="w">
+  <div class="dh"><h2>Repairs that went home working</h2><p>Sample reviews, written for this concept.</p></div>
+  <ul class="rows">
+    <li><b>RTX 3060 Ti</b><q>Back inside a week and running like the day I bought it.</q><span class="by">Sample review</span></li>
+    <li><b>RTX 3070 Ti</b><q>I live two hours away, so I posted it. The fans work properly again.</q><span class="by">Sample review</span></li>
+    <li><b>RTX 3080</b><q>New paste and pads, with temperature readings from before and after.</q><span class="by">Sample review</span></li>
+    <li><b>RTX 3090</b><q>Careful with an expensive card, and the overheating is gone.</q><span class="by">Sample review</span></li>
+    <li><b>GTX 1060</b><q>No display at all. They found a power fault and fixed it the next day.</q><span class="by">Sample review</span></li>
+    <li><b>RX 5500 XT</b><q>Straight answers about what was wrong, and a working card at the end.</q><span class="by">Sample review</span></li>
+    <li><b>Motherboard</b><q>I needed my board back fast and they turned it around in a day.</q><span class="by">Sample review</span></li>
+  </ul>
+</div></section>
+
+<section class="pay"><div class="w">
+  <blockquote>“You only pay once the card is repaired and working. That made the decision easy.”</blockquote>
+  <p class="by">Sample review</p>
+  <div class="two">
+    <div><q>Another shop told me to sell it for parts. Here it was fixed within a week.</q><p class="by">Sample review</p></div>
+    <div><q>Honest about the fault, and the final bill came in under the quote.</q><p class="by">Sample review</p></div>
+  </div>
+</div></section>
+
+<section class="svc" id="services"><div class="w sg">
+  <div>
+    <h2>What we repair</h2>
+    <dl>
+      <dt>GPU repair and restoration</dt><dd>Overheating, artifacts, crashes or no display at all.</dd>
+      <dt>GPU reballing</dt><dd>New solder under the chip when the old joints have failed.</dd>
+      <dt>Diagnostics</dt><dd>Not sure what’s wrong? We find the fault and tell you honestly what it needs.</dd>
+      <dt>Motherboard repair</dt><dd>Fault finding and repair for boards that won’t start or keep failing.</dd>
+      <dt>Laptop repair and servicing</dt><dd>Hardware faults, slow machines, cleaning and system checks.</dd>
+    </dl>
+  </div>
+  <div class="steps">
+    <h2>How a repair goes</h2>
+    <ol>
+      <li><strong>Message us</strong> with the card model and what it’s doing. A photo or short video of the screen helps.</li>
+      <li><strong>Bring it or post it.</strong> Outside Maple Ridge? Send it by courier.</li>
+      <li><strong>We find the fault</strong> and tell you what the repair needs.</li>
+      <li><strong>You get it back working,</strong> with a warranty on the repair.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="ask" id="ask"><div class="w ag">
+  <form id="form" autocomplete="off">
+    <h2>Tell us about the card</h2>
+    <p class="sub">Fill this in and your WhatsApp message is ready to send.</p>
+    <div class="f"><label for="card">Which card or device?</label><input type="text" id="card" maxlength="60" placeholder="Example: MSI RTX 3060 Ti"></div>
+    <div class="f"><label for="fault">What is it doing?</label><select id="fault"></select></div>
+    <fieldset class="f"><legend>How will it reach us?</legend><div class="rad">
+      <label><input type="radio" name="how" value="I can bring it to your shop." checked>I’ll bring it in</label>
+      <label><input type="radio" name="how" value="I am outside Maple Ridge and want to post it.">I’ll post it</label>
+    </div></fieldset>
+    <div class="f"><label for="more">Anything else? (optional)</label><textarea id="more" maxlength="300" placeholder="Example: it started after a power cut"></textarea></div>
+  </form>
+  <div class="chat">
+    <h3>Your WhatsApp message</h3>
+    <div class="bub" id="bub"></div>
+    <a class="probe" id="send" href="https://wa.me/15555550171" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.100-.7.300-.8.900-1.100 2-.6 3.300a9.500 9.500 0 0 0 4.800 4.400c1.800.7 2.500.6 3.200.4.600-.2 1.500-.7 1.700-1.300.2-.6.200-1.100.1-1.200l-.4-.2Z"/></svg>Open in WhatsApp</a>
+    <small>Nothing is sent until you press send in WhatsApp. This concept uses a fictional number.</small>
+  </div>
+</div></section>
+
+<section class="visit" id="visit"><div class="w vg">
+  <div>
+    <h2>Come to the shop</h2>
+    <address>Unit 4, Foundry Arcade, 18 Mill Street, Maple Ridge</address>
+    <table><tr><td>Monday to Saturday</td><td>11 AM to 7 PM</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table>
+    <div class="btns"><a class="probe" href="#visit">Get directions</a>
+    <a class="probe blk" href="tel:+15555550171">Call the shop</a></div>
+  </div>
+  <img loading="lazy" src="https://images.unsplash.com/photo-1778621962156-f9b3d255fb5f?auto=format&fit=crop&w=1100&q=80" width="1024" height="768" alt="A three-fan graphics card">
+</div></section>
+</main>
+
+<footer><div class="w"><span><b>Kestrel GPU Lab (fictional)</b>, Maple Ridge</span><a href="tel:+15555550171">+1 555 555 0171</a><span>Concept design by Hamza Azeem.</span></div></footer>
+<nav class="bar off" id="bar" aria-label="Quick contact"><a class="probe" href="#ask">Describe the fault</a></nav>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var F=[
+ {k:'art',c:'Coloured blocks or lines',s:'artifacts',t:'These are called artifacts. They often point to the card’s memory, or to cracked solder under a chip. Reballing puts fresh solder there.'},
+ {k:'none',c:'No display',s:'no display',t:'The fans may still spin while the screen stays black. It can be a power line, an output or a chip, so the card has to be measured before anyone calls it dead.',q:'No display at all. They found a power fault and fixed it the next day.',b:'Sample review'},
+ {k:'crash',c:'Crashes in games',s:'crashing under load',t:'Fine on the desktop, then a black screen as soon as a game loads the card. Heat and power delivery are the first things to check.'},
+ {k:'hot',c:'Overheating',s:'overheating',t:'Dried paste and tired thermal pads make a card run hot and slow down. Fresh ones can bring it back.',q:'It used to hit the mid 80s in games. Now it stays around 60.',b:'Sample review'},
+ {k:'fan',c:'Fan not spinning',s:'a stopped fan',t:'One dead fan is enough to overheat a good card. Stop gaming on it until it’s fixed.',q:'Both fans spin again, quiet as new.',b:'Sample review'},
+ {k:'det',c:'Not detected',s:'card not detected',t:'The PC starts, but Windows can’t see your card. Try another slot and power cable first. If nothing changes, the card needs testing.'}
+];
+var cur=F[0],ok=false,cv=$('scr'),x=cv.getContext('2d'),W=960,H=540,tick=0;
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function rnd(n){var v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+function txt(s,px,py,size,col,al){x.fillStyle=col;x.textAlign=al||'left';x.font='600 '+size+'px "Chakra Petch",sans-serif';x.fillText(s,px,py)}
+
+/* a small racing scene, like a game running on the card */
+function scene(t){
+  var g=x.createLinearGradient(0,0,0,300);g.addColorStop(0,'#28587a');g.addColorStop(.65,'#e59a6a');g.addColorStop(1,'#f7cf93');x.fillStyle=g;x.fillRect(0,0,W,310);
+  x.fillStyle='#fff0c9';x.beginPath();x.arc(650,215,46,0,7);x.fill();
+  for(var i=0;i<34;i++){var h=40+rnd(i)*125;x.fillStyle=i%3?'#344f63':'#27404f';x.fillRect(i*30-10,310-h,27,h);
+    x.fillStyle='#ffd98a';for(var j=0;j<4;j++)if(rnd(i*7+j)>.55)x.fillRect(i*30-4+(j%2)*10,320-h+j*17,5,7)}
+  x.fillStyle='#6f7a52';x.fillRect(0,308,W,232);
+  x.fillStyle='#3b4246';x.beginPath();x.moveTo(455,308);x.lineTo(505,308);x.lineTo(850,540);x.lineTo(110,540);x.fill();
+  x.fillStyle='#f4f1e4';for(i=0;i<7;i++){var p=((i+t*1.6)%7)/7,q=p*p,y=308+q*232,wd=2+q*16;x.fillRect(480-wd/2,y,wd,4+q*34)}
+  x.fillStyle='#0008';x.beginPath();x.ellipse(480,505,112,12,0,0,7);x.fill();
+  x.fillStyle='#c2281d';x.beginPath();x.moveTo(385,500);x.lineTo(385,455);x.lineTo(412,442);x.lineTo(430,408);x.lineTo(530,408);x.lineTo(548,442);x.lineTo(575,455);x.lineTo(575,500);x.fill();
+  x.fillStyle='#1b2a33';x.beginPath();x.moveTo(425,442);x.lineTo(438,415);x.lineTo(522,415);x.lineTo(535,442);x.fill();
+  x.fillStyle='#ffc9a8';x.fillRect(393,460,30,11);x.fillRect(537,460,30,11);x.fillStyle='#15191b';x.fillRect(393,492,34,17);x.fillRect(533,492,34,17);
+}
+function hud(fps,temp,bad){x.fillStyle='#000b';x.fillRect(20,20,205,82);txt(fps+' FPS',36,54,27,bad?'#ff8a78':'#c9f26b');txt(temp+'°C',36,88,27,bad?'#ff8a78':'#c9f26b')}
+function draw(){
+  var t=still?1:tick/12;
+  if(ok){scene(t);hud(120,62,false);return}
+  switch(cur.k){
+  case 'art':
+    scene(t);var sd=Math.floor(tick/5);
+    for(var i=0;i<70;i++){var a=rnd(i+sd*(i%4===0?1:0)),b=rnd(i*3+9),z=16+Math.floor(rnd(i*5)*3)*16;x.fillStyle=['#ff2fd0','#27ff5e','#19e3ff','#ffe600','#101010'][i%5];x.globalAlpha=.88;x.fillRect(Math.floor(a*60)*16,Math.floor(b*34)*16,z,16)}
+    for(i=0;i<9;i++){x.globalAlpha=.55;x.fillStyle=i%2?'#ff2fd0':'#27ff5e';x.fillRect(Math.floor(rnd(i+50)*120)*8,0,4,H)}
+    for(i=0;i<16;i++)for(var j=0;j<9;j++)if((i+j)%2){x.globalAlpha=.75;x.fillStyle='#19e3ff';x.fillRect(620+i*12,120+j*12,12,12)}
+    x.globalAlpha=1;hud(120,71,false);break;
+  case 'none':
+    x.fillStyle='#050607';x.fillRect(0,0,W,H);
+    var px=still?330:80+Math.abs(((tick*3)%1000)-500),py=still?220:70+Math.abs(((tick*2)%560)-280);
+    x.fillStyle='#1b3fae';x.fillRect(px,py,300,96);txt('No signal',px+150,py+60,38,'#fff','center');break;
+  case 'crash':
+    var c=still?70:tick%110;
+    if(c<48){scene(c/12);hud(118,83,false)}
+    else if(c<62){scene(4);for(i=0;i<8;i++){x.drawImage(cv,0,i*68,W,34,(rnd(i+c)-.5)*150,i*68,W,34)}hud(3,88,true)}
+    else{x.fillStyle='#000';x.fillRect(0,0,W,H);txt('Game closed: graphics device lost',480,280,30,'#9aa3a5','center')}
+    break;
+  case 'hot':
+    scene(Math.floor(t*1.2)/1.6);x.fillStyle='rgba(190,30,10,'+(.24+(still?0:.08*Math.sin(tick/9)))+')';x.fillRect(0,0,W,H);hud(17,94,true);break;
+  case 'fan':
+    x.fillStyle='#d9deda';x.fillRect(0,0,W,H);x.fillStyle='#22282b';x.fillRect(80,140,800,260);x.fillStyle='#8f989b';x.fillRect(52,120,28,300);x.fillStyle='#c9a24a';x.fillRect(260,400,330,20);
+    [220,480,740].forEach(function(cx,n){x.fillStyle='#0e1213';x.beginPath();x.arc(cx,270,112,0,7);x.fill();x.save();x.translate(cx,270);x.rotate(n===1?.35:tick/3);x.fillStyle=n===1?'#cf2318':'#596468';for(var k=0;k<9;k++){x.rotate(Math.PI*2/9);x.beginPath();x.moveTo(18,-7);x.quadraticCurveTo(70,-34,102,-8);x.lineTo(98,14);x.quadraticCurveTo(60,4,18,8);x.fill()}x.fillStyle='#14181a';x.beginPath();x.arc(0,0,30,0,7);x.fill();x.restore()});
+    txt('0 RPM',480,470,34,'#cf2318','center');txt('1800 RPM',220,470,28,'#14181a','center');txt('1800 RPM',740,470,28,'#14181a','center');break;
+  case 'det':
+    x.fillStyle='#2c6b8f';x.fillRect(0,0,W,H);x.fillStyle='#f6f7f7';x.fillRect(140,90,680,350);x.fillStyle='#dfe4e5';x.fillRect(140,90,680,52);txt('Device Manager',164,125,25,'#14181a');
+    txt('Display adapters',180,200,28,'#14181a');x.fillStyle='#f2b91d';x.beginPath();x.moveTo(236,232);x.lineTo(254,264);x.lineTo(218,264);x.fill();txt('!',236,261,24,'#14181a','center');txt('Microsoft Basic Display Adapter',270,260,27,'#14181a');txt('Your graphics card is missing from this list',180,345,25,'#b3221a');break;
+  }
+}
+var vis=true;function loop(){if(vis&&!document.hidden){tick++;draw()}setTimeout(function(){requestAnimationFrame(loop)},45)}
+new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cv);
+
+function show(){
+  [].forEach.call($('chips').children,function(b,i){b.setAttribute('aria-pressed',F[i]===cur)});
+  $('state').textContent='Showing: '+(ok?'a healthy card':cur.s);$('heal').textContent=ok?'Show the fault':'Show it healthy';
+  var d=$('diag');d.textContent='';var p=document.createElement('p');p.textContent=cur.t;d.appendChild(p);
+  if(cur.q){var q=document.createElement('q');q.textContent=cur.q;d.appendChild(q);var s=document.createElement('small');s.textContent=cur.b;d.appendChild(s)}
+  draw();
+}
+F.forEach(function(f){var b=document.createElement('button');b.type='button';b.textContent=f.c;b.onclick=function(){cur=f;ok=false;tick=0;$('fault').value=f.c;show();msg()};$('chips').appendChild(b);
+  var o=document.createElement('option');o.textContent=f.c;$('fault').appendChild(o)});
+['Something else','Motherboard or laptop problem'].forEach(function(v){var o=document.createElement('option');o.textContent=v;$('fault').appendChild(o)});
+$('heal').onclick=function(){ok=!ok;show()};
+
+function msg(){
+  var card=$('card').value.trim(),m=$('more').value.trim(),how=document.querySelector('[name=how]:checked').value;
+  var s='Hello, I need a repair.\n\nCard: '+(card||'(not filled in yet)')+'\nProblem: '+$('fault').value+'\n'+how+(m?'\n\n'+m:'');
+  $('bub').textContent=s;$('send').href='https://wa.me/15555550171?text='+encodeURIComponent(s.replace('Card: (not filled in yet)\n',''));
+}
+$('form').addEventListener('input',msg);$('form').addEventListener('submit',function(e){e.preventDefault()});
+
+/* open or closed right now, local time */
+var n=new Date(Date.now()+5*36e5),d=n.getUTCDay(),h=n.getUTCHours(),on=d>0&&h>=11&&h<19;
+$('open').classList.toggle('on',on);$('open').lastElementChild.textContent=on?'Open now, until 7 PM':(d>0&&h<11?'Opens today at 11 AM':(d===6||d===0?'Opens Monday at 11 AM':'Opens tomorrow at 11 AM'));
+
+/* phone button: only while the main button and the form are off screen */
+var seen={},bar=$('bar');new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id]=e.isIntersecting});bar.classList.toggle('off',!!(seen.maincta||seen.ask))}).observe($('maincta'));
+var o2=new IntersectionObserver(function(es){seen.ask=es[0].isIntersecting;bar.classList.toggle('off',!!(seen.maincta||seen.ask))});o2.observe($('ask'));
+show();msg();loop();if(document.fonts)document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>

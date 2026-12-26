@@ -209,7 +209,7 @@ const categoryList: Category[] = [
         code: "WEB-01",
         title: "One-page business website",
         blurb: "A fast, mobile-first page that turns a phone visitor into a call.",
-        proof: "See the six live concepts below",
+        proof: "See the seven live concepts below",
         note: `${webNote} Optional care plan: $${salePrice(30)} a month (regular $30).`,
         tiers: [
           { name: "Basic", price: 250, summary: "One page, up to 5 sections", includes: ["From your text and photos", "Mobile-first layout", "Tap-to-call and HTTPS", "Deployed; you own the code"], delivery: days(4), revisions: rev(1) },
@@ -222,7 +222,7 @@ const categoryList: Category[] = [
         code: "WEB-02",
         title: "Multi-page business website",
         blurb: "A full site for a growing business: a page per service, a blog and online booking.",
-        proof: "Same build and phone testing as my six live concepts",
+        proof: "Same build and phone testing as my seven live concepts",
         note: webNote,
         tiers: [
           { name: "Basic", price: 500, summary: "Up to 5 pages", includes: ["Home, services, about, gallery and contact", "Quote form and tap-to-call", "On-page SEO and LocalBusiness schema", "Deployed on your domain"], delivery: days(6), revisions: rev(2) },

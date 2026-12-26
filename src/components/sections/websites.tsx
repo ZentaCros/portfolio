@@ -8,14 +8,38 @@ const features = [
   "One-tap call button that follows you on phones",
   "Quote form with photo upload (demo only, sends nothing)",
   "Plain HTML, CSS and JavaScript, one file per site",
-  "An interactive symptom picker on the septic concept",
+  "Interactive fault pickers on the septic and GPU concepts",
+  "A form that writes a ready WhatsApp message on the GPU concept",
 ];
 
 const numbers = [
-  { value: "6", label: "one-page sites, each with its own design" },
-  { value: "13 to 29 KB", label: "of HTML per page, no framework" },
+  { value: String(concepts.length), label: "one-page sites, each with its own design" },
+  { value: "13 to 30 KB", label: "of HTML per page, no framework" },
   { value: "0", label: "sideways scrolling at 320, 360 and 375 px wide" },
 ];
+
+/** Fills the empty grid slot when the number of concepts is odd. */
+function NextConceptCard() {
+  return (
+    <a
+      href="/services#web"
+      className="card group relative flex min-h-[18rem] flex-col justify-end gap-3 overflow-hidden p-6 sm:p-8"
+      data-reveal
+    >
+      <span aria-hidden="true" className="grid-bg pointer-events-none absolute inset-0" />
+      <p className="label relative !text-accent-ink">Your business next?</p>
+      <h3 className="relative font-display text-[1.6rem] leading-tight">A site like these, built for you</h3>
+      <p className="relative max-w-[28rem] text-sm leading-relaxed text-muted">
+        Every concept here is a one-page site. The website packages, from a one-page site to an online store, are on the
+        Services page, each with its own code.
+      </p>
+      <span className="relative inline-flex items-center gap-1.5 text-sm text-fg">
+        <span className="link-u">See the website packages</span>
+        <ArrowUpRight className="size-3.5 text-accent-ink transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      </span>
+    </a>
+  );
+}
 
 export function WebsiteList() {
   return (
@@ -73,6 +97,7 @@ export function WebsiteList() {
               </div>
             </article>
           ))}
+          {concepts.length % 2 === 1 ? <NextConceptCard /> : null}
         </div>
 
         <p className="mt-5 text-[0.75rem] leading-relaxed text-muted">
