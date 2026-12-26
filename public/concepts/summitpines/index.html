@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Summit Pines Tree Service | Concept design</title>
+<meta name="description" content="Summit Pines Tree Service (fictional): tree removal, trimming, storm damage and land clearing.">
+<meta name="theme-color" content="#17342f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=National+Park:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#17342f;--ridge:#2c5a53;--mist:#e2eadd;--sky:#f3b063;--glow:#fde7b8;--gold:#f0b445;--wood:#5f4029;--wood2:#432a19}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.6 "National Park",Overpass,system-ui,"Segoe UI",Arial,sans-serif;color:var(--night);background:var(--mist)}
+a{color:inherit}a[href^="tel:"]{white-space:nowrap}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.w{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(36px,4.8vw,62px)}
+.btn{display:inline-block;background:var(--gold);color:var(--night);font:800 19px/1 "National Park",sans-serif;padding:20px 28px;border:0;border-radius:999px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffcf72}
+.btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.btn.line:hover{background:#fff;color:var(--night)}
+.preview{background:var(--night);color:#c6d6cb;text-align:center;font-size:14px;padding:8px 16px}.preview b{color:#fff}
+.poster{position:relative;height:clamp(660px,calc(100svh - 38px),940px);overflow:hidden;background:var(--sky);text-align:center}
+.poster>svg{position:absolute;inset:0;width:100%;height:100%}
+.poster::after{content:"";position:absolute;inset:16px;border:3px solid var(--night);border-radius:22px;pointer-events:none}
+.poster .top{position:relative;padding:clamp(46px,8vh,84px) 32px 0}
+.poster .name{font-weight:800;font-size:clamp(60px,11vw,172px);line-height:.92;text-transform:uppercase;letter-spacing:-.015em}
+.poster .sub{font-weight:600;font-size:clamp(15px,1.7vw,24px);letter-spacing:.2em;text-transform:uppercase;margin-top:14px}
+.poster h1{font-size:clamp(23px,2.7vw,38px);margin:26px auto 0;max-width:19em}
+.poster .acts{position:absolute;left:0;right:0;bottom:58px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:0 34px}
+section{padding:110px 0}
+.trail{background:var(--night);color:#eaf1e6}
+.trail h2{text-align:center;max-width:15em;margin:0 auto}
+.trail ol{list-style:none;position:relative;margin-top:64px;display:grid;gap:46px}
+.trail ol::before{content:"";position:absolute;top:-20px;bottom:-20px;left:50%;border-left:5px dashed var(--gold);transform:translateX(-50%)}
+.trail li{display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);align-items:center}
+.trail li::before{content:"";grid-column:2;grid-row:1;justify-self:center;width:30px;height:30px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 8px var(--night);z-index:1}
+.sign{grid-column:1;grid-row:1;background:linear-gradient(#6d4b31,var(--wood));border-radius:14px;box-shadow:inset 0 0 0 5px var(--wood2),inset 0 0 0 7px #8f6a49,0 16px 30px -14px #000;color:var(--glow);text-align:center;padding:30px 26px 32px;text-shadow:0 2px 0 var(--wood2)}
+.sign b{display:block;font-size:clamp(40px,5vw,66px);font-weight:800;line-height:1;text-transform:uppercase}
+.sign span{display:block;font-size:20px;font-weight:600;margin-top:8px;line-height:1.3}
+.trail blockquote{grid-column:3;grid-row:1;font-size:20px;line-height:1.5}
+.trail li:nth-child(even) .sign{grid-column:3}.trail li:nth-child(even) blockquote{grid-column:1;text-align:right}
+cite{display:block;font-style:normal;font-size:16px;opacity:.75;margin-top:8px}
+.cards h2{text-align:center}
+.cards .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:56px}
+.card{background:#fff;padding:14px 14px 18px;box-shadow:0 20px 34px -22px rgba(23,52,47,.8);transform:rotate(-1.6deg)}
+.card:nth-child(2){transform:rotate(1.2deg) translateY(-14px)}.card:nth-child(3){transform:rotate(-.6deg) translateY(6px)}
+.card img{height:400px}.card figcaption{text-align:center;font-weight:600;padding-top:14px}
+.david{background:linear-gradient(#f3b063,#fbd99b)}
+.david .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:80px;align-items:center}
+.david p{font-size:20px;margin-top:22px;max-width:30em}
+.post{list-style:none;position:relative;display:grid;gap:20px;padding:26px 0 90px}
+.post::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:30px;margin-left:-15px;background:linear-gradient(90deg,var(--wood2),#7a563a,var(--wood2));border-radius:10px 10px 0 0}
+.post li{position:relative;background:linear-gradient(#77533a,var(--wood));color:var(--glow);font-weight:800;font-size:clamp(20px,2.3vw,28px);line-height:1.15;padding:20px 54px 20px 28px;margin-right:26px;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 50%,calc(100% - 34px) 100%,0 100%)}
+.post li:nth-child(even){margin:0 0 0 26px;padding:20px 28px 20px 54px;text-align:right;clip-path:polygon(34px 0,100% 0,100% 100%,34px 100%,0 50%)}
+.said{text-align:center}
+.said .big{font-size:clamp(46px,8.4vw,118px);font-weight:800;line-height:.98;text-wrap:balance}
+.said .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;margin:60px auto 0;max-width:960px}
+.said .two p{font-size:21px;line-height:1.5}
+.said .g{margin-top:54px;font-size:20px}.said .g b{font-size:30px}
+.ask{background:var(--ridge);color:#fff}
+.ask .w{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:70px}
+.ask p{margin-top:18px;max-width:24em}.ask .tel{display:inline-block;font-size:clamp(32px,3.6vw,46px);font-weight:800;color:var(--gold);text-decoration:none;margin-top:20px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{font-weight:600;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}.f{grid-column:1/-1}
+input,select,textarea{width:100%;min-height:56px;border:0;border-radius:12px;background:#fff;color:var(--night);padding:13px 16px;font:400 17px "National Park",sans-serif}
+input:focus,select:focus,textarea:focus{outline:4px solid var(--gold)}
+input::file-selector-button{font:600 15px "National Park",sans-serif;background:var(--night);color:#fff;border:0;border-radius:999px;padding:7px 16px;margin-right:12px;cursor:pointer}
+.ok{display:none;background:var(--glow);color:var(--night);border-radius:12px;padding:14px 18px;font-weight:600}
+footer{background:var(--night);color:#b9cbbf;text-align:center;padding:0 0 50px;font-size:16px}
+footer svg{display:block;width:100%;height:110px;margin-bottom:26px;background:var(--ridge)}
+footer b{display:block;color:#fff;font-size:28px;margin-bottom:8px}
+.bar{display:none;transition:transform .3s,visibility .3s}.bar.off{transform:translateY(120px);visibility:hidden}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+@media(max-width:860px){
+ .david .w,.ask .w{grid-template-columns:minmax(0,1fr);gap:48px}
+ .cards .row{grid-template-columns:minmax(0,1fr);max-width:440px;margin-inline:auto;gap:44px}
+ .trail ol{gap:40px}.trail ol::before{left:13px;transform:none}
+ .trail li{grid-template-columns:28px minmax(0,1fr);gap:0 20px}
+ .trail li::before{grid-column:1;width:26px;height:26px}
+ .sign,.trail li:nth-child(even) .sign{grid-column:2;grid-row:1}
+ .trail blockquote,.trail li:nth-child(even) blockquote{grid-column:2;grid-row:2;text-align:left;margin-top:18px}
+}
+@media(max-width:600px){
+ body{font-size:17px}.w{width:calc(100% - 32px)}section{padding:76px 0}
+ .poster{height:clamp(600px,calc(100svh - 56px),800px)}.poster::after{inset:10px;border-radius:18px}
+ .poster .top{padding:44px 22px 0}.poster .name{font-size:17.4vw}.poster .sub{letter-spacing:.12em}
+ .poster .acts{bottom:88px;padding:0 28px}.poster .acts .btn{width:100%}
+ .trail blockquote{font-size:18px}.sign span{font-size:18px}
+ .said .two{grid-template-columns:minmax(0,1fr)}
+ form{grid-template-columns:minmax(0,1fr)}
+ footer{padding-bottom:104px}
+ .bar{display:block;position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9}
+ .bar .btn{font-size:17px;padding:17px 16px;box-shadow:0 0 0 3px var(--night),0 12px 26px rgba(0,0,0,.4)}
+}
+@media(max-width:350px){.said .big{font-size:37px}.sign b{font-size:32px}.sign{padding-inline:16px}}
+</style>
+</head>
+<body>
+<div class="preview"><b>Concept design</b> by Hamza Azeem for a fictional business. Names, numbers and reviews are samples; photos from Unsplash. <a href="/websites" style="color:inherit;text-decoration:underline">Back to the portfolio</a></div>
+<main id="top">
+  <div class="poster">
+    <svg viewBox="0 0 1440 860" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee9a4c"/><stop offset=".62" stop-color="#fde7b8"/></linearGradient>
+        <path id="pine" d="M20 0l12 30h-6l12 28h-8l14 34H24v14h-8V92H-4l14-34H2l12-28H8z"/>
+        <pattern id="back" width="300" height="190" patternUnits="userSpaceOnUse" y="600"><g fill="#234a44"><use href="#pine" transform="translate(14 74) scale(1.1)"/><use href="#pine" transform="translate(74 48) scale(1.35)"/><use href="#pine" transform="translate(142 84) scale(1)"/><use href="#pine" transform="translate(196 40) scale(1.42)"/><use href="#pine" transform="translate(262 70) scale(.9)"/></g></pattern>
+        <pattern id="front" width="410" height="240" patternUnits="userSpaceOnUse" y="650"><g fill="#17342f"><use href="#pine" transform="translate(20 66) scale(1.65)"/><use href="#pine" transform="translate(116 112) scale(1.2)"/><use href="#pine" transform="translate(182 34) scale(1.95)"/><use href="#pine" transform="translate(290 88) scale(1.45)"/><use href="#pine" transform="translate(366 124) scale(1.05)"/></g></pattern>
+      </defs>
+      <path fill="url(#sky)" d="M0 0h1440v860H0z"/><circle cx="720" cy="452" r="128" fill="#fff4d6"/>
+      <path fill="#b3c4ae" d="M0 520c90-26 170-52 262-40s130-46 226-52 150 42 250 34 150-62 262-58 150 50 236 44 130-28 204-18v430H0z"/>
+      <path fill="#86a89b" d="M0 580c110-10 150-54 262-48s170 46 284 36 160-58 280-46 170 52 288 40 190-56 326-30v328H0z"/>
+      <path fill="#578479" d="M0 640c140-34 220-8 330 0s190-52 320-40 190 48 330 40 270-58 460-24v244H0z"/>
+      <path fill="#35645b" d="M0 700c180-32 300 14 460 2s250-42 420-26 320 34 560-4v188H0z"/>
+      <path fill="url(#back)" d="M0 610h1440v180H0z"/><path fill="#234a44" d="M0 776h1440v84H0z"/>
+      <path fill="url(#front)" d="M0 660h1440v200H0z"/><path fill="#17342f" d="M0 832h1440v28H0z"/>
+    </svg>
+    <div class="top">
+      <p class="name">Summit Pines</p>
+      <p class="sub">Tree Service, Maple Ridge</p>
+      <h1>Big trees, put down right where you want them.</h1>
+    </div>
+    <div class="acts"><a class="btn" href="tel:+15555550154">Call Wade: (555) 555-0154</a><a class="btn line" href="#ask">Send a photo</a></div>
+  </div>
+
+  <section class="trail" id="jobs"><div class="w">
+    <h2>Six sample jobs, in sample customers' words</h2>
+    <ol>
+      <li><div class="sign"><b>100 ft</b><span>An oak that landed on a house</span></div><blockquote>"Wade took a 100-foot oak off our roof without another scratch on the house."<cite>Sample review</cite></blockquote></li>
+      <li><div class="sign"><b>15 trees</b><span>Quoted one day, cut the next</span></div><blockquote>"Quoted the same day, back the next morning, and fifteen trees were down by evening."<cite>Sample review</cite></blockquote></li>
+      <li><div class="sign"><b>Power lines</b><span>And a house, and a shed</span></div><blockquote>"He worked around the house, the shed and the power lines and brought it down safely."<cite>Sample review</cite></blockquote></li>
+      <li><div class="sign"><b>School zone</b><span>Dropped while nobody was there</span></div><blockquote>"The tree had to come down in one exact spot, after school hours, with nobody around. It did."<cite>Sample review</cite></blockquote></li>
+      <li><div class="sign"><b>"No, thanks"</b><span>The tree others turned down</span></div><blockquote>"Wade removed a dangerous tree that two other companies would not touch."<cite>Sample review</cite></blockquote></li>
+      <li><div class="sign"><b>Dead trees</b><span>Hanging over a house</span></div><blockquote>"They dropped the dead trees exactly where they said they would."<cite>Sample review</cite></blockquote></li>
+    </ol>
+  </div></section>
+
+  <section class="cards"><div class="w">
+    <h2>Greetings from the job site</h2>
+    <div class="row">
+      <figure class="card"><img src="https://images.unsplash.com/photo-1469125155630-7ed37e065743?auto=format&fit=crop&w=1000&q=80" alt="Stock photo (Unsplash)" loading="lazy" ><figcaption>Logs cut and stacked</figcaption></figure>
+      <figure class="card"><img src="https://images.unsplash.com/photo-1781642945922-b9452456d658?auto=format&fit=crop&w=1000&q=80" alt="Stock photo (Unsplash)" loading="lazy" ><figcaption>Careful chainsaw work</figcaption></figure>
+      <figure class="card"><img src="https://images.unsplash.com/photo-1765064520253-379fff8eee9e?auto=format&fit=crop&w=1000&q=80" alt="Stock photo (Unsplash)" loading="lazy" ><figcaption>One trunk left to go</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="david"><div class="w">
+    <div><h2>Wade walks it with you, before and after</h2>
+      <p>Wade owns the company and works every job with Eli and the crew. He walks the property with you before they start, and again when they're done.</p>
+      <p>Plenty of customers call him back year after year.</p></div>
+    <ul class="post" aria-label="Services"><li>Tree removal</li><li>Trimming and dead limbs</li><li>Storm damage</li><li>Land clearing</li></ul>
+  </div></section>
+
+  <section class="said"><div class="w">
+    <p class="big">"True professionals, start to finish."</p><cite>Sample review</cite>
+    <div class="two">
+      <p>"They laid our trees down perfectly."<cite>Sample review</cite></p>
+      <p>"Wade took down a dead dogwood and hauled it away for a fair price."<cite>Sample review</cite></p>
+    </div>
+    <p class="g"><b>4.9</b> from <b>70</b> sample reviews. <a href="#" target="_blank" rel="noopener">Read more reviews</a></p>
+  </div></section>
+
+  <section class="ask" id="ask"><div class="w">
+    <div><h2>Send Wade a photo of the tree</h2><p>Or call, Monday to Saturday, 8 AM to 8 PM.</p><a class="tel" href="tel:+15555550154">(555) 555-0154</a></div>
+    <form id="f">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label class="f">Address<input name="address" autocomplete="street-address"></label>
+      <label class="f">What do you need?<select name="job"><option>Tree removal</option><option>Trimming or dead limbs</option><option>Storm damage</option><option>Land clearing</option><option>Not sure, come take a look</option></select></label>
+      <label class="f">Details<textarea name="details" rows="3"></textarea></label>
+      <label class="f">Photo of the tree<input name="photo" type="file" accept="image/*"></label>
+      <button class="btn f" type="submit">Send it to Wade</button>
+      <small class="f">Preview form: nothing is sent.</small>
+      <p class="ok f" role="status">Thanks! In a real build, Wade would get this right away.</p>
+    </form>
+  </div></section>
+</main>
+<footer>
+  <svg viewBox="0 0 1440 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><pattern id="foot" width="290" height="110" patternUnits="userSpaceOnUse"><g fill="#17342f"><use href="#pine" transform="translate(16 22) scale(.86)"/><use href="#pine" transform="translate(74 44) scale(.64)"/><use href="#pine" transform="translate(122 8) scale(1)"/><use href="#pine" transform="translate(190 34) scale(.74)"/><use href="#pine" transform="translate(244 18) scale(.9)"/></g></pattern></defs><path fill="url(#foot)" d="M0 0h1440v110H0z"/><path fill="#17342f" d="M0 100h1440v10H0z"/></svg>
+  <div class="w"><b>Summit Pines Tree Service (fictional)</b><a href="tel:+15555550154">(555) 555-0154</a>, Maple Ridge<br>Concept design by Hamza Azeem.</div>
+</footer>
+<nav class="bar off" aria-label="Quick contact"><a class="btn" href="tel:+15555550154">Call now</a></nav>
+<script>
+document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); this.querySelector('.ok').style.display = 'block'; });
+// Phones: the floating call button starts hidden and shows only while the main call button and the form are off screen.
+(function () {
+  var bar = document.querySelector('.bar'), seen = new Set();
+  if (!('IntersectionObserver' in window)) { bar.classList.remove('off'); return; }
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      var visible = e.isIntersecting && (e.target.tagName === 'FORM' || e.intersectionRatio >= 0.5);
+      seen[visible ? 'add' : 'delete'](e.target);
+    });
+    bar.classList.toggle('off', seen.size > 0);
+  }, { threshold: [0, 0.5] });
+  io.observe(document.querySelector('main a[href^="tel:"]'));
+  io.observe(document.querySelector('form'));
+})();
+</script>
+</body>
+</html>

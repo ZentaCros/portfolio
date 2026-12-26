@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stillwater Stoneworks | Concept design</title>
+<meta name="description" content="Stillwater Stoneworks (fictional): paver patios, driveways, walkways, retaining walls, outdoor kitchens and fireplaces.">
+<meta name="theme-color" content="#26221e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --sand:#f2ece2;--stone:#e7ddcd;--paper:#fbf8f3;--char:#26221e;--char-2:#1a1714;
+  --clay:#b4602f;--clay-2:#994f25;--sage:#6f7d62;--muted:#6c645b;--line:#d9cdb9;--r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--sand);color:var(--char);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+h1,h2,h3,.serif{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.02em;line-height:1.05}
+h1 em,h2 em{font-style:italic;color:var(--clay)}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--sage)}
+svg.i{width:18px;height:18px;flex:none}
+
+.preview{background:var(--char-2);color:#d8cfc3;font-size:13px;text-align:center;padding:8px 16px}
+.preview b{color:#fff;font-weight:500}
+
+.top{position:sticky;top:0;z-index:40;background:rgba(242,236,226,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(38,34,30,.08)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo b{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:500;font-size:28px;letter-spacing:-.01em}
+.logo span{font-size:10.5px;font-weight:700;letter-spacing:.34em;margin-top:5px;color:var(--muted)}
+.nav{display:flex;gap:30px;margin-left:auto;font-size:15px;font-weight:500}
+.nav a{position:relative;padding:4px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;background:var(--clay);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.nav a:hover::after{transform:scaleX(1)}
+.pill{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;background:var(--clay);color:#fff;font-weight:700;font-size:15px;white-space:nowrap;transition:background .25s ease,transform .25s ease}
+.pill:hover{background:var(--clay-2);transform:translateY(-2px)}
+.pill.ghost{background:transparent;color:var(--char);box-shadow:inset 0 0 0 1.5px var(--char)}
+.pill.ghost:hover{background:var(--char);color:var(--sand)}
+
+.hero{padding:56px 0 96px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,94px);margin:20px 0 24px}
+.hero .lede{font-size:clamp(17px,1.4vw,19.5px);color:#4a433c;max-width:520px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.trust{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.trust b{color:var(--char);font-weight:700}
+.trust .star{color:#d2952b}
+.art{position:relative}
+.arch{aspect-ratio:4/5;border-radius:320px 320px 22px 22px;overflow:hidden;background:var(--stone);box-shadow:0 40px 80px -40px rgba(38,34,30,.55)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.06);animation:drift 14s ease-out both}
+.inset{position:absolute;left:-9%;bottom:-7%;width:38%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:9px solid var(--sand);background:var(--stone);box-shadow:0 20px 40px -20px rgba(38,34,30,.5)}
+.inset img{width:100%;height:100%;object-fit:cover}
+.stamp{position:absolute;top:5%;right:-5%;width:128px;height:128px;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{from{transform:scale(1.14)}to{transform:scale(1.04)}}
+
+.band{background:var(--char);color:var(--sand);overflow:hidden;white-space:nowrap;padding:22px 0}
+.track{display:inline-flex;align-items:center;gap:44px;animation:marq 36s linear infinite;padding-left:44px}
+.track span{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:30px}
+.track i{width:9px;height:9px;border-radius:50%;background:var(--clay);display:inline-block}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+section{padding:110px 0}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:48px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(38px,4.6vw,64px);max-width:15ch;margin-top:14px}
+.section-head p{max-width:400px;color:var(--muted)}
+
+.work-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:118px;gap:14px;grid-auto-flow:dense}
+.work-grid figure{position:relative;border-radius:16px;overflow:hidden;background:var(--stone)}
+.work-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.work-grid figure:hover img{transform:scale(1.05)}
+.work-grid figcaption{position:absolute;left:14px;bottom:14px;background:rgba(251,248,243,.92);color:var(--char);font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px}
+.big{grid-column:span 4;grid-row:span 4}
+.tall{grid-column:span 2;grid-row:span 4}
+.wide{grid-column:span 3;grid-row:span 3}
+.sq{grid-column:span 2;grid-row:span 2}
+
+.services{background:var(--paper)}
+.svc-list{border-top:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:96px 1fr 1.25fr 28px;gap:28px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);transition:background .3s ease}
+.svc:hover{background:linear-gradient(90deg,rgba(180,96,47,.06),transparent)}
+.svc .n{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:42px;color:var(--clay);line-height:1}
+.svc h3{font-size:clamp(24px,2.4vw,32px)}
+.svc p{color:var(--muted)}
+.svc .arr{color:var(--clay);transition:transform .3s ease}
+.svc:hover .arr{transform:translateX(6px)}
+
+.notice{background:var(--char);color:var(--sand);position:relative;overflow:hidden}
+.notice::before{content:"";position:absolute;inset:auto -10% -40% auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(180,96,47,.28),transparent)}
+.notice .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:start;position:relative}
+.notice .kicker{color:#c9a98a}
+.notice blockquote{font-family:"Fraunces",Georgia,serif;font-size:clamp(30px,3.4vw,46px);line-height:1.15;margin:22px 0 22px}
+.notice blockquote::before{content:"“";display:block;font-size:110px;line-height:.6;color:var(--clay);margin-bottom:14px}
+.notice cite{font-style:normal;color:#bfb4a6;font-size:15px}
+.checks{list-style:none;display:grid;gap:4px}
+.checks li{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid rgba(242,236,226,.12);font-size:18px}
+.checks li:last-child{border-bottom:0}
+.tick{width:30px;height:30px;border-radius:50%;background:rgba(180,96,47,.22);color:#e9a173;display:grid;place-items:center;margin-top:1px}
+.tick svg{width:16px;height:16px}
+.notice .src{margin-top:18px;font-size:14px;color:#a99d8f}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.step{padding:34px 34px 10px 0;border-right:1px solid var(--line)}
+.step + .step{padding-left:34px}
+.step:last-child{border-right:0}
+.step .n{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:76px;color:var(--clay);line-height:1}
+.step h3{font-size:28px;margin:18px 0 10px}
+.step p{color:var(--muted)}
+
+.reviews{background:var(--stone)}
+.rev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.rev{background:var(--paper);border-radius:var(--r);padding:40px 40px 34px;display:flex;flex-direction:column;gap:22px}
+.rev p{font-family:"Fraunces",Georgia,serif;font-size:22px;line-height:1.45}
+.rev footer{margin-top:auto;font-size:14.5px;color:var(--muted)}
+.rev footer b{color:var(--char)}
+.allrev{display:inline-block;margin-top:28px;font-weight:700;color:var(--clay);border-bottom:1.5px solid currentColor;padding-bottom:2px}
+
+.quote .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.quote h2{font-size:clamp(38px,4.4vw,60px);margin:14px 0 18px}
+.quote .intro{color:var(--muted);max-width:380px}
+.info{margin-top:34px;display:grid;gap:22px}
+.info div{border-top:1px solid var(--line);padding-top:16px}
+.info small{display:block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);margin-bottom:6px}
+.info a{font-family:"Fraunces",Georgia,serif;font-size:26px}
+form{background:var(--paper);border-radius:24px;padding:38px;box-shadow:0 30px 60px -40px rgba(38,34,30,.45);display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+fieldset{border:0;min-width:0;display:grid;gap:10px}
+legend,label{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+legend{margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{letter-spacing:0;text-transform:none;font-size:15px;font-weight:500;color:var(--char);padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);cursor:pointer;transition:all .2s ease}
+.chips input:checked + label{background:var(--char);border-color:var(--char);color:var(--sand)}
+.chips input:focus-visible + label{outline:3px solid var(--clay);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+input[type=text],input[type=tel],textarea{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:14px 16px;font-size:16px}
+input:focus,textarea:focus{outline:0;border-color:var(--clay);box-shadow:0 0 0 4px rgba(180,96,47,.14)}
+textarea{min-height:110px;resize:vertical}
+input[type=file]{width:100%;font-size:14px}
+input::file-selector-button{font:700 14px "DM Sans",system-ui,sans-serif;color:var(--char);background:var(--stone);border:0;border-radius:999px;padding:9px 16px;margin-right:12px;cursor:pointer}
+.send{height:56px;border:0;border-radius:999px;background:var(--clay);color:#fff;font-weight:700;font-size:16px;cursor:pointer;transition:background .25s ease}
+.send:hover{background:var(--clay-2)}
+.note{font-size:13px;color:var(--muted)}
+.thanks{display:none;padding:16px 18px;border-radius:12px;background:#efe4d3;color:var(--char);font-weight:500}
+
+.foot{background:var(--char-2);color:#bfb4a6;padding:72px 0 40px}
+.foot .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.foot .logo b{color:var(--sand);font-size:34px}
+.foot .logo span{color:#8f8578}
+.foot .tag{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:22px;color:var(--sand);margin-top:22px}
+.foot h4{color:var(--sand);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+.foot a:hover{color:var(--sand)}
+.legal{grid-column:1/-1;margin-top:30px;padding-top:22px;border-top:1px solid rgba(242,236,226,.1);font-size:13px;color:#857b6e}
+
+.bar{display:none;transition:transform .3s,visibility .3s}.bar.off{transform:translateY(120px);visibility:hidden}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+/* Sections slide into place but are never hidden, so the page can't look blank if scripts or animations are slow. */
+.js .reveal{transform:translateY(28px);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in,.js .hero .reveal{transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{transform:none}}
+
+@media (max-width:1020px){
+  .nav{display:none}
+  .top .pill{margin-left:auto}
+  .hero .wrap,.notice .wrap,.quote .wrap{grid-template-columns:minmax(0,1fr);gap:56px}
+  .art{max-width:520px;margin:0 auto 30px}
+  .svc{grid-template-columns:70px 1fr 28px}
+  .svc p{grid-column:2/3}
+  .steps{grid-template-columns:1fr}
+  .step,.step + .step{padding:28px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .rev-grid{grid-template-columns:1fr}
+  .foot .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 32px)}
+  .top .wrap{height:66px}
+  .top .pill{display:none}
+  .logo b{font-size:24px}
+  .hero{padding:34px 0 70px}
+  .stamp{width:96px;height:96px;right:0}
+  .inset{left:-4%;width:36%;border-width:6px}
+  section{padding:76px 0}
+  .band .track span{font-size:24px}
+  .work-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:120px;gap:10px}
+  .big,.wide{grid-column:span 2;grid-row:span 2}
+  .tall{grid-column:span 1;grid-row:span 3}
+  .sq{grid-column:span 1;grid-row:span 3}
+  .svc{grid-template-columns:52px 1fr;gap:16px;padding:22px 0}
+  .svc .n{font-size:32px}
+  .svc .arr{display:none}
+  .rev{padding:30px 26px}
+  .rev p{font-size:19px}
+  form{padding:24px}
+  .row{grid-template-columns:1fr}
+  .foot .wrap{grid-template-columns:1fr}
+  .bar{display:block;position:fixed;left:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50}
+  .bar .pill{height:52px;padding:0 18px;border:3px solid var(--sand);box-shadow:0 12px 28px -8px rgba(38,34,30,.75)}
+  .foot{padding-bottom:112px}
+}
+@media (max-width:350px){.bar .i{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+</svg>
+
+<div class="preview" role="note"><b>Concept design</b> by Hamza Azeem for a fictional business. Names, numbers and reviews are samples; photos from Unsplash. <a href="/websites" style="color:inherit;text-decoration:underline">Back to the portfolio</a></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Stillwater Stoneworks, back to top"><b>Stillwater</b><span>STONEWORKS</span></a>
+    <nav class="nav" aria-label="Main"><a href="#work">Our work</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#reviews">Reviews</a></nav>
+    <a class="pill" href="tel:+15555550187"><svg class="i" aria-hidden="true"><use href="#phone"/></svg>Call Sam · (555) 555-0187</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction">
+    <div class="wrap">
+      <div>
+        <p class="kicker reveal">Hardscapes &amp; outdoor living · Maple Ridge</p>
+        <h1 class="reveal">Backyards worth <em>staying home for</em>, one patio at a time.</h1>
+        <p class="lede reveal">Paver patios, driveways, retaining walls, outdoor kitchens and fireplaces, built by Sam Reyes and his crew. Honest quotes, full days of work, and a clean yard when they leave.</p>
+        <div class="ctas reveal">
+          <a class="pill" href="#quote">Plan your project</a>
+          <a class="pill ghost" href="tel:+15555550187"><svg class="i" aria-hidden="true"><use href="#phone"/></svg>(555) 555-0187</a>
+        </div>
+        <div class="trust reveal">
+          <span><span class="star">★</span> <b>4.8</b> avg. rating · 60 reviews</span>
+          <span><b>Free</b> on-site quotes</span>
+          <span>Open weekdays from 8 AM</span>
+        </div>
+      </div>
+      <div class="art reveal">
+        <div class="arch"><img src="https://images.unsplash.com/photo-1644232139100-c0320ff0c2fe?auto=format&fit=crop&w=1400&q=80" alt="Stock photo (Unsplash)" width="1280" height="1600" fetchpriority="high" ></div>
+        <div class="inset"><img src="https://images.unsplash.com/photo-1790364752230-2e3228cf5f0c?auto=format&fit=crop&w=700&q=80" alt="Stock photo (Unsplash)" ></div>
+        <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="ring" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
+          <circle cx="60" cy="60" r="59" fill="#b4602f"/>
+          <text font-family="DM Sans, sans-serif" font-size="9.4" font-weight="700" fill="#fbf8f3"><textPath href="#ring" textLength="280" lengthAdjust="spacing">BUILT TO LAST · STILLWATER STONEWORKS · </textPath></text>
+          <path d="M42 70h36M46 60h28M50 50h20" stroke="#fbf8f3" stroke-width="3.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true">
+    <div class="track">
+      <span>Paver patios</span><i></i><span>Driveways</span><i></i><span>Walkways &amp; steps</span><i></i><span>Retaining walls</span><i></i><span>Outdoor kitchens</span><i></i><span>Fireplaces &amp; fire pits</span><i></i><span>Outdoor lighting</span><i></i>
+      <span>Paver patios</span><i></i><span>Driveways</span><i></i><span>Walkways &amp; steps</span><i></i><span>Retaining walls</span><i></i><span>Outdoor kitchens</span><i></i><span>Fireplaces &amp; fire pits</span><i></i><span>Outdoor lighting</span><i></i>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><p class="kicker">Recent work</p><h2>Backyards people <em>stop to look at.</em></h2></div>
+        <p>Sample projects: lakeside patios, pool decks, fire features and walkways.</p>
+      </div>
+      <div class="work-grid">
+        <figure class="big reveal"><img src="https://images.unsplash.com/photo-1780838446281-9394772d07a8?auto=format&fit=crop&w=1200&q=80" alt="Stock photo (Unsplash)" loading="lazy" ><figcaption>Round patio</figcaption></figure>
+        <figure class="tall reveal"><img src="https://images.unsplash.com/photo-1761637823407-ef47925c2714?auto=format&fit=crop&w=900&q=80" alt="Stock photo (Unsplash)" loading="lazy" ><figcaption>Garden steps</figcaption></figure>
+        <figure class="wide reveal"><img src="https://images.unsplash.com/photo-1783125126717-e9c855c86a63?auto=format&fit=crop&w=1200&q=80" alt="Stock photo (Unsplash)" loading="lazy" ><figcaption>Pool deck</figcaption></figure>
+        <figure class="wide reveal"><img src="https://images.unsplash.com/photo-1757851704368-3ae8d337943d?auto=format&fit=crop&w=1200&q=80" alt="Stock photo (Unsplash)" loading="lazy" ><figcaption>Fire pit patio</figcaption></figure>
+        <figure class="sq reveal"><img src="https://images.unsplash.com/photo-1761637823941-0ffae96ec487?auto=format&fit=crop&w=800&q=80" alt="Stock photo (Unsplash)" loading="lazy" ><figcaption>Stone wall</figcaption></figure>
+        <figure class="sq reveal"><img src="https://images.unsplash.com/photo-1759745063503-921e354f5f55?auto=format&fit=crop&w=800&q=80" alt="Stock photo (Unsplash)" loading="lazy" ><figcaption>Stone path</figcaption></figure>
+        <figure class="sq reveal"><img src="https://images.unsplash.com/photo-1792976570142-f0a3ba51ac06?auto=format&fit=crop&w=800&q=80" alt="Stock photo (Unsplash)" loading="lazy" ></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><p class="kicker">What we build</p><h2>Everything outside, <em>built to last.</em></h2></div>
+        <p>From one walkway to a full backyard with a kitchen and fire pit. Call for a quote and Sam will come take a look.</p>
+      </div>
+      <div class="svc-list">
+        <div class="svc reveal"><span class="n">01</span><h3>Paver patios</h3><p>From a simple pad to a full backyard living space, the work customers mention most.</p><svg class="arr" aria-hidden="true" width="22" height="22"><use href="#arrow"/></svg></div>
+        <div class="svc reveal"><span class="n">02</span><h3>Driveways</h3><p>Paver driveways installed or replaced, and done right the first time.</p><svg class="arr" aria-hidden="true" width="22" height="22"><use href="#arrow"/></svg></div>
+        <div class="svc reveal"><span class="n">03</span><h3>Walkways &amp; steps</h3><p>Walkways and front steps that make the whole house look finished.</p><svg class="arr" aria-hidden="true" width="22" height="22"><use href="#arrow"/></svg></div>
+        <div class="svc reveal"><span class="n">04</span><h3>Retaining walls</h3><p>Walls that hold the slope steady and look good doing it.</p><svg class="arr" aria-hidden="true" width="22" height="22"><use href="#arrow"/></svg></div>
+        <div class="svc reveal"><span class="n">05</span><h3>Outdoor kitchens &amp; fireplaces</h3><p>Covered kitchens, fireplaces and fire pits for long nights outside.</p><svg class="arr" aria-hidden="true" width="22" height="22"><use href="#arrow"/></svg></div>
+        <div class="svc reveal"><span class="n">06</span><h3>Outdoor lighting</h3><p>Lighting that shows off the work after dark.</p><svg class="arr" aria-hidden="true" width="22" height="22"><use href="#arrow"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="notice" aria-label="What one customer noticed">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">In a customer's words</p>
+        <blockquote>Hire Sam's crew for your project. You won't regret it.</blockquote>
+        <cite>Sample review</cite>
+      </div>
+      <div class="reveal">
+        <ul class="checks">
+          <li><span class="tick"><svg aria-hidden="true"><use href="#tick"/></svg></span>He runs a good crew</li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#tick"/></svg></span>They show up on time and actually put in a full day's work</li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#tick"/></svg></span>They do what they promise</li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#tick"/></svg></span>They clean up after themselves</li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#tick"/></svg></span>They fixed anything I wasn't happy with, no excuses</li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#tick"/></svg></span>They pick up the phone when I call</li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#tick"/></svg></span>The price was fair</li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#tick"/></svg></span>They actually know what they are doing</li>
+        </ul>
+        <p class="src">What customers mention most (sample content).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><p class="kicker">How it works</p><h2>From first call to <em>finished patio.</em></h2></div>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="n">1</span><h3>Sam comes out</h3><p>Call or send the form. Sam visits, looks at the space and talks through what you want.</p></div>
+        <div class="step reveal"><span class="n">2</span><h3>A fair, clear quote</h3><p>No runaround. One customer had his price by the end of the same day.</p></div>
+        <div class="step reveal"><span class="n">3</span><h3>The crew builds it</h3><p>On time, full days of work, and the yard cleaned up when they're done.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><p class="kicker">Reviews</p><h2>4.8 stars from <em>60 reviews.</em></h2></div>
+      </div>
+      <div class="rev-grid">
+        <article class="rev reveal">
+          <p>"Sam and his team are real craftsmen. Kind, respectful and tidy the whole way through, and the patio turned out beautiful."</p>
+          <footer><b>Erin K.</b> · sample review</footer>
+        </article>
+        <article class="rev reveal">
+          <p>"Our old timber retaining wall was falling apart. The stone wall they built in its place is spectacular."</p>
+          <footer><b>Joan Z.</b> · sample review</footer>
+        </article>
+      </div>
+      <a class="allrev reveal" href="#" target="_blank" rel="noopener">Read more reviews</a>
+    </div>
+  </section>
+
+  <section class="quote" id="quote">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">Get a quote</p>
+        <h2>Plan your <em>project.</em></h2>
+        <p class="intro">Tell Sam what you have in mind. Photos of the space help, or just call.</p>
+        <div class="info">
+          <div><small>Call or text</small><a href="tel:+15555550187">(555) 555-0187</a></div>
+          <div><small>Hours</small>Monday 8 AM to 7 PM<br>Tuesday to Friday 8 AM to 5 PM<br>Closed weekends</div>
+          <div><small>Location</small>17 Quarry Road, Maple Ridge</div>
+        </div>
+      </div>
+      <form class="reveal" id="quote-form">
+        <fieldset>
+          <legend>What are you planning?</legend>
+          <div class="chips">
+            <input type="radio" name="project" id="p1" checked><label for="p1">Patio</label>
+            <input type="radio" name="project" id="p2"><label for="p2">Driveway</label>
+            <input type="radio" name="project" id="p3"><label for="p3">Walkway or steps</label>
+            <input type="radio" name="project" id="p4"><label for="p4">Retaining wall</label>
+            <input type="radio" name="project" id="p5"><label for="p5">Kitchen or fireplace</label>
+            <input type="radio" name="project" id="p6"><label for="p6">Lighting</label>
+            <input type="radio" name="project" id="p7"><label for="p7">Not sure yet</label>
+          </div>
+        </fieldset>
+        <div class="row">
+          <div class="field"><label for="f-name">Name</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-phone">Phone</label><input type="tel" id="f-phone" name="phone" autocomplete="tel" required></div>
+        </div>
+        <div class="field"><label for="f-address">Address</label><input type="text" id="f-address" name="address" autocomplete="street-address" placeholder="Where is the project?"></div>
+        <div class="field"><label for="f-details">Details</label><textarea id="f-details" name="details" placeholder="Roughly how big, and what would you like it to look like?"></textarea></div>
+        <div class="field"><label for="f-photo">Photos of the space (optional)</label><input type="file" id="f-photo" name="photo" accept="image/*"></div>
+        <button class="send" type="submit">Send to Sam</button>
+        <p class="note">Preview form: nothing is sent.</p>
+        <p class="thanks" role="status">Thanks! In a real build, Sam would get this request.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <div class="logo"><b>Stillwater</b><span>STONEWORKS</span></div>
+      <p class="tag">Built to last.</p>
+    </div>
+    <div><h4>Contact</h4><p><a href="tel:+15555550187">(555) 555-0187</a><br>17 Quarry Road<br>Maple Ridge</p></div>
+    <div><h4>Hours</h4><p>Monday 8 AM to 7 PM<br>Tuesday to Friday 8 AM to 5 PM<br>Closed weekends</p></div>
+    <p class="legal">Stillwater Stoneworks is fictional. Concept design by Hamza Azeem.</p>
+  </div>
+</footer>
+
+<nav class="bar off" aria-label="Quick contact">
+  <a class="pill" href="tel:+15555550187"><svg class="i" aria-hidden="true"><use href="#phone"/></svg>Call Sam</a>
+</nav>
+
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+document.querySelectorAll('img').forEach(function (img) {
+  img.addEventListener('error', function () { img.style.visibility = 'hidden'; });
+});
+var form = document.getElementById('quote-form');
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  form.querySelector('.thanks').style.display = 'block';
+  form.querySelector('.send').disabled = true;
+});
+</script>
+<script>
+// Phones: the floating call button starts hidden and shows only while the main call button and the quote form are off screen.
+(function () {
+  var bar = document.querySelector('.bar'), seen = new Set();
+  if (!('IntersectionObserver' in window)) { bar.classList.remove('off'); return; }
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      var visible = e.isIntersecting && (e.target.tagName === 'FORM' || e.intersectionRatio >= 0.5);
+      seen[visible ? 'add' : 'delete'](e.target);
+    });
+    bar.classList.toggle('off', seen.size > 0);
+  }, { threshold: [0, 0.5] });
+  io.observe(document.querySelector('main a[href^="tel:"]'));
+  io.observe(document.querySelector('form'));
+})();
+</script>
+</body>
+</html>

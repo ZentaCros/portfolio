@@ -1,0 +1,135 @@
+{
+ "landcover": {
+  "lahore": {
+   "validKm2": 2370.6,
+   "classes": [
+    {
+     "name": "Vegetation",
+     "y2018": 466.12,
+     "y2026": 444.73,
+     "delta": -21.39,
+     "pct": -4.59
+    },
+    {
+     "name": "Built-up",
+     "y2018": 505.95,
+     "y2026": 617.25,
+     "delta": 111.3,
+     "pct": 22.0
+    },
+    {
+     "name": "Cropland",
+     "y2018": 1133.8,
+     "y2026": 1165.78,
+     "delta": 31.99,
+     "pct": 2.82
+    },
+    {
+     "name": "Water",
+     "y2018": 26.84,
+     "y2026": 30.89,
+     "delta": 4.05,
+     "pct": 15.11
+    },
+    {
+     "name": "Barren/Other",
+     "y2018": 237.88,
+     "y2026": 111.93,
+     "delta": -125.95,
+     "pct": -52.95
+    }
+   ]
+  },
+  "gujranwala": {
+   "validKm2": 2352.9,
+   "classes": [
+    {
+     "name": "Vegetation",
+     "y2018": 184.21,
+     "y2026": 168.79,
+     "delta": -15.41,
+     "pct": -8.37
+    },
+    {
+     "name": "Built-up",
+     "y2018": 199.51,
+     "y2026": 238.26,
+     "delta": 38.75,
+     "pct": 19.42
+    },
+    {
+     "name": "Cropland",
+     "y2018": 1910.78,
+     "y2026": 1907.1,
+     "delta": -3.67,
+     "pct": -0.19
+    },
+    {
+     "name": "Water",
+     "y2018": 11.88,
+     "y2026": 11.14,
+     "delta": -0.74,
+     "pct": -6.21
+    },
+    {
+     "name": "Barren/Other",
+     "y2018": 46.52,
+     "y2026": 27.6,
+     "delta": -18.92,
+     "pct": -40.67
+    }
+   ]
+  }
+ },
+ "models": [
+  {
+   "name": "U-Net",
+   "encoder": "EfficientNet-B4",
+   "patchMiou": 59.16,
+   "patchMiouSd": 0.09,
+   "patchOa": 81.18,
+   "patchOaSd": 0.11,
+   "lahoreMiou": 59.39,
+   "gujMiou": 55.66,
+   "gujOa": 90.74
+  },
+  {
+   "name": "MiT-B2 + FPN",
+   "encoder": "MiT-B2",
+   "patchMiou": 59.07,
+   "patchMiouSd": 0.09,
+   "patchOa": 80.61,
+   "patchOaSd": 0.15,
+   "lahoreMiou": 59.5,
+   "gujMiou": 55.1,
+   "gujOa": 90.77
+  },
+  {
+   "name": "DeepLabV3+",
+   "encoder": "ResNet-101",
+   "patchMiou": 59.05,
+   "patchMiouSd": 0.21,
+   "patchOa": 80.81,
+   "patchOaSd": 0.07,
+   "lahoreMiou": 60.07,
+   "gujMiou": 54.93,
+   "gujOa": 90.8
+  },
+  {
+   "name": "Prithvi-EO 2.0 + LoRA",
+   "encoder": "ViT, 24 blocks",
+   "patchMiou": 61.02,
+   "patchMiouSd": 0.45,
+   "patchOa": 82.83,
+   "patchOaSd": 0.35,
+   "lahoreMiou": 62.18,
+   "gujMiou": 58.74,
+   "gujOa": 91.61
+  }
+ ],
+ "params": {
+  "totalM": 322.9,
+  "trainableM": 121.4,
+  "pct": 37.59
+ }
+}

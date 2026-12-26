@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Oak &amp; Pine Tree Care | Concept design</title>
+<meta name="description" content="Oak &amp; Pine Tree Care (fictional): tree removal and bush trimming.">
+<meta name="theme-color" content="#0a7f56">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--em:#0a7f56;--em2:#075f41;--mint:#dff5ea;--sky:#e8f1fb;--sun:#ffd84d;--ink:#10241c;--soft:#52675e;--r:30px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 Outfit,system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}
+.w{width:min(1200px,calc(100% - 40px));margin-inline:auto}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+.preview{background:var(--mint);color:var(--em2);text-align:center;font-size:13px;padding:8px 16px}
+header{position:sticky;top:0;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);z-index:9}
+header .w{display:flex;align-items:center;gap:30px;height:78px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:600;font-size:18px;line-height:1.15;margin-right:auto}
+.logo i{width:46px;height:46px;border-radius:15px;background:var(--em);color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center;font-size:17px}
+header nav{display:flex;gap:26px;font-weight:500;font-size:16px}
+header nav a:hover{color:var(--em)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:18px;border:0;background:var(--em);color:#fff;font:600 17px Outfit,sans-serif;cursor:pointer}
+.btn:hover{background:var(--em2)}
+.btn.sun{background:var(--sun);color:var(--ink)}.btn.sun:hover{background:#ffe27a}
+.btn.pale{background:#fff;color:var(--em2)}.btn.pale:hover{background:var(--mint)}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:14px 0 90px}
+.tile{border-radius:var(--r);padding:34px}
+.t-main{grid-column:span 8;grid-row:span 2;background:var(--em);color:#fff;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.t-main svg{position:absolute;right:-30px;top:-20px;width:62%;color:#17966a}
+.t-main>*:not(svg){position:relative}
+.t-main h1{font-size:clamp(54px,8.6vw,124px);line-height:.98}
+.t-main p{font-size:20px;max-width:470px;margin:20px 0 28px;color:#d9f3e7}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.t-clock{grid-column:span 4;background:var(--sun);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.t-clock svg{width:112px;height:112px}
+.t-clock,.t-score{font-size:18px}
+.t-clock b{font-size:62px;font-weight:700;letter-spacing:-.04em;line-height:.95;display:block;margin-bottom:12px}
+.t-score{grid-column:span 4;background:var(--sky);display:flex;flex-direction:column;justify-content:flex-end}
+.t-score b{font-size:88px;font-weight:700;letter-spacing:-.05em;line-height:.9;margin-bottom:14px}
+section{padding:0 0 100px}
+h2{font-size:clamp(36px,4.800vw,62px);max-width:13em;margin-bottom:36px}
+.does{display:grid;grid-template-columns:1.500fr 1fr 1fr;gap:18px}
+.does .tile{min-height:320px;display:flex;flex-direction:column}
+.does svg{width:58px;height:58px;margin-bottom:auto}
+.does h3{font-size:30px;margin:36px 0 10px}
+.does .tile:nth-child(1){background:var(--mint)}.does .tile:nth-child(2){background:#f3f5f1}.does .tile:nth-child(3){background:var(--sky)}
+.talk{background:#f3f7f5;padding:96px 0}
+.talk .w{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
+.talk h2{margin-bottom:18px}
+.talk .big{font-size:19px;color:var(--soft);max-width:420px}
+.phone{background:#fff;border-radius:40px;padding:30px 26px 34px;box-shadow:0 34px 70px -40px rgba(7,95,65,.55)}
+.phone .hd{text-align:center;font-weight:600;padding-bottom:18px;border-bottom:1px solid #e7ede9;margin-bottom:24px}
+.phone .hd small{display:block;font-weight:400;color:var(--soft)}
+.msg{max-width:84%;margin-bottom:22px}
+.msg p{background:#eceff0;border-radius:24px 24px 24px 7px;padding:16px 20px;font-size:17.500px;line-height:1.45}
+.msg small{display:block;margin:7px 6px 0;color:var(--soft);font-size:14px}
+.msg.r{margin-left:auto}.msg.r p{background:var(--em);color:#fff;border-radius:24px 24px 7px 24px}.msg.r small{text-align:right}
+.talk .more{font-weight:600;color:var(--em);border-bottom:2px solid;display:inline-block;margin-top:24px}
+.ask{padding:100px 0}
+.ask .box{background:var(--ink);color:#fff;border-radius:44px;display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;padding:60px}
+.ask h2{margin-bottom:18px}
+.ask .box>div p{color:#b9cdc4;max-width:360px}
+.ask .num{display:inline-block;font-size:clamp(28px,3vw,38px);font-weight:600;color:var(--sun);margin:28px 0 6px;letter-spacing:-.02em}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form label{font-size:14px;color:#b9cdc4;display:grid;gap:6px}
+form .f{grid-column:1/-1}
+input,select,textarea{width:100%;min-height:54px;border:0;border-radius:16px;background:#1f382e;color:#fff;padding:14px 18px;font:400 17px Outfit,sans-serif}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--sun)}
+input::file-selector-button{font:600 15px Outfit,sans-serif;color:var(--ink);background:var(--mint);border:0;border-radius:10px;padding:6px 14px;margin-right:12px;cursor:pointer}
+form small{color:#9db3a9}
+.ok{display:none;background:var(--mint);color:var(--em2);border-radius:16px;padding:14px 18px;font-weight:500}
+footer{padding:0 0 60px;color:var(--soft)}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.bar{display:none;transition:transform .3s,visibility .3s}.bar.off{transform:translateY(120px);visibility:hidden}
+:focus-visible{outline:3px solid var(--em);outline-offset:3px}
+@media(max-width:940px){
+ header nav{display:none}
+ .t-main{grid-column:1/-1;min-height:520px}.t-clock,.t-score{grid-column:span 6}
+ .does,.talk .w,.ask .box{grid-template-columns:1fr}
+ .does .tile{min-height:0}
+}
+@media(max-width:600px){
+ body{padding-bottom:78px}.w{width:calc(100% - 24px)}
+ header .btn{display:none}header .w{height:68px}
+ .bento{gap:12px;padding-bottom:64px}.tile{padding:24px}
+ .t-main{min-height:480px}.t-main svg{width:86%}.t-main p{font-size:18px}
+ .btns .btn{width:100%}
+ .t-clock svg{width:66px;height:66px}.t-clock b{font-size:40px}.t-score b{font-size:58px}
+ section{padding-bottom:70px}.talk{padding:64px 0}.phone{padding:24px 16px}
+ .ask{padding:64px 0}.ask .box{padding:34px 22px;border-radius:32px}form{grid-template-columns:1fr}
+ .bar{display:block;position:fixed;left:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:10}
+ .bar .btn{min-height:52px;padding:0 18px;border:3px solid #fff;border-radius:26px;box-shadow:0 10px 26px -6px rgba(16,36,28,.6)}
+}
+</style>
+</head>
+<body>
+<div class="preview"><b>Concept design</b> by Hamza Azeem for a fictional business. Names, numbers and reviews are samples; photos from Unsplash. <a href="/websites" style="color:inherit;text-decoration:underline">Back to the portfolio</a></div>
+<header><div class="w">
+  <a class="logo" href="#top"><i>O&amp;P</i><span>Oak &amp; Pine<br>Tree Care</span></a>
+  <nav aria-label="Main"><a href="#does">Services</a><a href="#talk">Reviews</a><a href="#ask">Get a quote</a></nav>
+  <a class="btn" href="tel:+15555550163">(555) 555-0163</a>
+</div></header>
+<main id="top">
+  <div class="w bento">
+    <div class="tile t-main">
+      <svg viewBox="0 0 300 300" fill="currentColor" aria-hidden="true"><circle cx="150" cy="95" r="82"/><circle cx="85" cy="150" r="66"/><circle cx="215" cy="150" r="66"/><circle cx="150" cy="168" r="70"/><rect x="137" y="180" width="26" height="120" rx="13"/></svg>
+      <h1>That tree?<br>Gone.</h1>
+      <p>Tree removal and bush trimming in Maple Ridge, by a crew that works fast, keeps it neat and keeps you in the loop.</p>
+      <div class="btns"><a class="btn sun" href="tel:+15555550163">Call (555) 555-0163</a><a class="btn pale" href="#ask">Get a quote</a></div>
+    </div>
+    <div class="tile t-clock">
+      <svg viewBox="0 0 100 100" fill="none" stroke="#10241c" stroke-width="7" stroke-linecap="round" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="#fff"/><path d="M50 25v26l17 11"/></svg>
+      <div><b>Open 24/7</b>Day, night or weekend.</div>
+    </div>
+    <div class="tile t-score"><b>4.9</b>average rating, from 40 reviews</div>
+  </div>
+  <section id="does"><div class="w">
+    <h2>What do you need gone?</h2>
+    <div class="does">
+      <article class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#0a7f56" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6.500"/><path d="M12 8v14M12 14l3-3M12 12 9.500 9.500"/></svg><h3>Trees</h3><p>One tree or a whole yard of them, usually cleared in a day.</p></article>
+      <article class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#0a7f56" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19a5 5 0 0 1 1-9 7 7 0 0 1 14 0 5 5 0 0 1 1 9zM9 19v-4M15 19v-6"/></svg><h3>Bushes</h3><p>Overgrown bushes trimmed down the way you ask for.</p></article>
+      <article class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#0a7f56" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg><h3>The mess</h3><p>Everything raked, bagged and hauled away.</p></article>
+    </div>
+  </div></section>
+  <div class="talk" id="talk"><div class="w">
+    <div><h2>Customers keep mentioning the communication</h2><p class="big">You hear back, you know what's happening, and the work gets done the way you asked.</p>
+      <a class="more" href="#" target="_blank" rel="noopener">Read more reviews</a></div>
+    <div class="phone">
+      <div class="hd">Reviews<small>Sample customer words</small></div>
+      <div class="msg"><p>Six trees came out in one afternoon, and they texted me updates the whole way through.</p><small>Marco T.</small></div>
+      <div class="msg r"><p>Friendly crew, fair price, and the yard was cleaner than when they arrived.</p><small>Hannah L.</small></div>
+      <div class="msg"><p>The hedges were trimmed exactly the way I asked. Quick and easy to book.</p><small>Owen P.</small></div>
+    </div>
+  </div></div>
+  <div class="ask" id="ask"><div class="w"><div class="box">
+    <div><h2>Tell them what's in the way</h2><p>Send the details here, or call any time.</p><a class="num" href="tel:+15555550163">(555) 555-0163</a><p>45 Birch Street<br>Maple Ridge</p></div>
+    <form id="f">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label class="f">Address<input name="address" autocomplete="street-address"></label>
+      <label class="f">What needs doing?<select name="job"><option>Tree removal</option><option>Bush trimming</option><option>Not sure, come take a look</option></select></label>
+      <label class="f">Details<textarea name="details" rows="3"></textarea></label>
+      <label class="f">Photo<input name="photo" type="file" accept="image/*"></label>
+      <button class="btn sun f" type="submit">Send it</button>
+      <small class="f">Preview form: nothing is sent. In a real build, requests would reach the business.</small>
+      <p class="ok f" role="status">Thanks! In a real build, the business would get this request.</p>
+    </form>
+  </div></div></div>
+</main>
+<footer><div class="w"><span>Oak &amp; Pine Tree Care (fictional)</span><span>Concept design by Hamza Azeem.</span></div></footer>
+<nav class="bar off" aria-label="Quick contact"><a class="btn" href="tel:+15555550163">Call now</a></nav>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();this.querySelector('.ok').style.display='block'});
+</script>
+<script>
+// Phones: the floating call button starts hidden and shows only while the main call button and the quote form are off screen.
+(function () {
+  var bar = document.querySelector('.bar'), seen = new Set();
+  if (!('IntersectionObserver' in window)) { bar.classList.remove('off'); return; }
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      var visible = e.isIntersecting && (e.target.tagName === 'FORM' || e.intersectionRatio >= 0.5);
+      seen[visible ? 'add' : 'delete'](e.target);
+    });
+    bar.classList.toggle('off', seen.size > 0);
+  }, { threshold: [0, 0.5] });
+  io.observe(document.querySelector('main a[href^="tel:"]'));
+  io.observe(document.querySelector('form'));
+})();
+</script>
+</body>
+</html>

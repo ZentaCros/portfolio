@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ridgeline Tree Co. | Concept design</title>
+<meta name="description" content="Ridgeline Tree Co. (fictional): tree removal, trimming, stump grinding and storm cleanup.">
+<meta name="theme-color" content="#0b0d0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0b0d0a;--k2:#151913;--lime:#7dea1c;--w:#f3f6ef;--g:#a3ad9b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 Archivo,system-ui,"Segoe UI",Arial,sans-serif;background:var(--k);color:var(--w)}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.w{width:min(1320px,calc(100% - 48px));margin-inline:auto}
+h1,h2,h3,.a{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;text-wrap:balance}
+.preview{background:var(--lime);color:var(--k);text-align:center;font-size:13px;padding:7px 16px}
+header{position:sticky;top:0;z-index:9;background:var(--k)}
+header .w{display:flex;align-items:center;gap:30px;height:66px}
+header .a{font-size:27px;margin-right:auto}header .a b{color:var(--lime);font-weight:400}
+header nav{display:flex;gap:26px;font-weight:500}header nav a:hover{color:var(--lime)}
+.btn{display:inline-block;background:var(--lime);color:var(--k);font:700 17px/1 Archivo,sans-serif;padding:18px 26px;border:0;cursor:pointer}
+.btn:hover{background:#fff}
+.btn.o{background:none;color:var(--w);box-shadow:inset 0 0 0 2px var(--w)}.btn.o:hover{background:var(--w);color:var(--k)}
+header .btn{padding:13px 18px;font-size:16px}
+.wall{position:relative;display:grid;grid-template-columns:1.300fr 1fr 1fr 1.200fr;grid-template-rows:repeat(2,clamp(180px,27vh,250px));gap:6px}
+.wall::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(rgba(11,13,10,0),var(--k))}
+.wall figure{overflow:hidden;background:var(--k2)}
+.wall figure:nth-child(1),.wall figure:nth-child(4){grid-row:span 2}
+.say{display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:end;padding:0 0 72px}
+.say h1{font-size:clamp(96px,13vw,190px);line-height:.95;margin-top:-.42em;position:relative}
+.say h1 span{color:var(--lime);display:block}
+.say .low{padding-bottom:12px}
+.say p{font-size:19px;max-width:520px;margin-bottom:24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.stat{background:var(--lime);color:var(--k)}
+.stat .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px;padding:26px 0;font-weight:500}
+.stat .a{font-size:42px;margin-right:12px;vertical-align:-5px}
+.jobs{padding:100px 0}
+.jobs h2{font-size:clamp(44px,6vw,86px);margin-bottom:36px}
+.job{display:grid;grid-template-columns:1.200fr 1fr;gap:40px;align-items:center;border-top:2px solid #2b3227;padding:20px 0}
+.job:last-child{border-bottom:2px solid #2b3227}
+.job h3{font-size:clamp(32px,4.600vw,62px)}
+.job p{color:var(--g)}
+.job:hover h3{color:var(--lime)}
+.hour{position:relative;min-height:640px;display:grid;align-items:center;overflow:hidden}
+.hour img{position:absolute;inset:0}
+.hour::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,13,10,.94) 20%,rgba(11,13,10,.35))}
+.hour .w{position:relative;z-index:1;padding:80px 0}
+.hour blockquote{font-size:clamp(40px,6.200vw,92px);max-width:12em}
+.hour cite{display:block;font-style:normal;margin:20px 0 30px;color:#cdd5c6}
+.crew{padding:100px 0 0}
+.crew h2{font-size:clamp(44px,6vw,86px);margin-bottom:32px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.strip figure{height:560px;background:var(--k2)}
+.rev{padding:100px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rev article{background:var(--k2);padding:34px 30px;border-top:8px solid var(--lime);display:flex;flex-direction:column;gap:22px}
+.rev b{margin-top:auto}
+.rev a{grid-column:1/-1;margin-top:18px;font-weight:700;color:var(--lime);text-decoration:underline;text-underline-offset:5px}
+.go{background:var(--w);color:var(--k);padding:96px 0}
+.go .w{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.go h2{font-size:clamp(50px,6.600vw,100px)}
+.go .tel{font-size:clamp(34px,3.600vw,52px);display:inline-block;margin:26px 0 20px;border-bottom:6px solid var(--lime)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}.f{grid-column:1/-1}
+input,select,textarea{width:100%;min-height:54px;padding:13px 14px;border:2px solid var(--k);background:#fff;border-radius:0;font:400 17px Archivo,sans-serif}
+input:focus,select:focus,textarea:focus{outline:4px solid var(--lime)}
+input::file-selector-button{font:700 14px Archivo,sans-serif;color:var(--lime);background:var(--k);border:0;padding:8px 14px;margin-right:12px;cursor:pointer}
+form .btn{background:var(--k);color:var(--lime);padding:22px}form .btn:hover{background:#2b3227}
+.ok{display:none;background:var(--lime);padding:14px;font-weight:700}
+footer{padding:44px 0;color:var(--g);font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.bar{display:none;transition:transform .3s,visibility .3s}.bar.off{transform:translateY(120px);visibility:hidden}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+@media(max-width:900px){
+ header nav{display:none}
+ .wall{grid-template-columns:1.150fr 1fr;grid-template-rows:190px 190px}
+ .wall figure:nth-child(n+4){display:none}
+ .say,.go .w{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:1fr;gap:8px}
+ .say{gap:24px}.say h1{font-size:17vw}
+ .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-color:var(--lime) var(--k2)}
+ .strip figure{flex:0 0 min(420px,78vw);height:460px;scroll-snap-align:start}
+ .rev{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ body{padding-bottom:78px}.w{width:calc(100% - 32px)}
+ header .btn{display:none}.say h1{font-size:18.500vw}.say p{font-size:18px}.wall{grid-template-rows:130px 130px}
+ .btns .btn{width:100%;text-align:center}
+ .stat .w{flex-direction:column}.jobs,.rev,.go{padding:68px 0}.crew{padding-top:68px}
+ .strip figure{height:420px}form{grid-template-columns:1fr}
+ .bar{display:block;position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9}
+ .bar .btn{padding:17px 18px;box-shadow:0 0 0 3px var(--k),0 12px 28px rgba(0,0,0,.5)}
+}
+</style>
+</head>
+<body>
+<div class="preview"><b>Concept design</b> by Hamza Azeem for a fictional business. Names, numbers and reviews are samples; photos from Unsplash. <a href="/websites" style="color:inherit;text-decoration:underline">Back to the portfolio</a></div>
+<header><div class="w"><a class="a" href="#top"><b>Ridgeline</b> Tree Co.</a><nav aria-label="Main"><a href="#jobs">Services</a><a href="#crew">Our work</a><a href="#reviews">Reviews</a><a href="#go">Get a quote</a></nav><a class="btn" href="tel:+15555550142">(555) 555-0142</a></div></header>
+<main id="top">
+  <div class="wall">
+    <figure><img src="https://images.unsplash.com/photo-1626828476637-5bd713ef9f22?auto=format&fit=crop&w=1200&q=80" alt="Stock photo (Unsplash)" ></figure>
+    <figure><img src="https://images.unsplash.com/photo-1669065054992-3151b15aab08?auto=format&fit=crop&w=1200&q=80" alt="Stock photo (Unsplash)" ></figure>
+    <figure><img src="https://images.unsplash.com/photo-1781642945922-b9452456d658?auto=format&fit=crop&w=1200&q=80" alt="Stock photo (Unsplash)" ></figure>
+    <figure><img src="https://images.unsplash.com/photo-1765064520296-1e56ebb82e17?auto=format&fit=crop&w=1200&q=80" alt="Stock photo (Unsplash)" ></figure>
+    <figure><img src="https://images.unsplash.com/photo-1709560723503-538158e48db8?auto=format&fit=crop&w=1200&q=80" alt="Stock photo (Unsplash)" ></figure>
+    <figure><img src="https://images.unsplash.com/photo-1644308852777-c129f2182388?auto=format&fit=crop&w=1200&q=80" alt="Stock photo (Unsplash)" ></figure>
+  </div>
+  <div class="w say">
+    <h1>Big trees <span>come down.</span></h1>
+    <div class="low"><p>Removal, trimming, stump grinding and storm cleanup in Maple Ridge. The crew shows up on time and leaves the yard clean.</p>
+    <div class="btns"><a class="btn" href="tel:+15555550142">Call (555) 555-0142</a><a class="btn o" href="#go">Get a quote</a></div></div>
+  </div>
+  <div class="stat"><div class="w"><span><span class="a">4.9</span>avg. rating</span><span><span class="a">120</span>reviews</span><span><span class="a">Free</span>estimates</span><span><span class="a">7 days</span>a week, 7 AM to 6 PM</span></div></div>
+  <section class="jobs w" id="jobs"><h2>What the crew does</h2>
+    <div class="job"><h3>Tree removal</h3><p>Large trees taken down, even the ones close to the house.</p></div>
+    <div class="job"><h3>Trimming and limbs</h3><p>Dead or overhanging limbs cut back before they land on something.</p></div>
+    <div class="job"><h3>Stump grinding</h3><p>The stump goes too, so the yard is clear again.</p></div>
+    <div class="job"><h3>Storm damage</h3><p>Fallen trees cleared. Call as soon as it's safe.</p></div>
+  </section>
+  <div class="hour"><img src="https://images.unsplash.com/photo-1690777056106-bf26e55b67ce?auto=format&fit=crop&w=1800&q=80" alt="Stock photo (Unsplash)" loading="lazy" ><div class="w"><blockquote class="a">"A storm dropped an oak on our roof and they were here within the hour."</blockquote><cite>Sample review</cite><a class="btn" href="tel:+15555550142">Tree down? Call now</a></div></div>
+  <section class="crew" id="crew"><div class="w"><h2>On the job</h2></div>
+    <div class="strip" role="group" aria-label="Job photos">
+      <figure><img src="https://images.unsplash.com/photo-1765064519883-651c506ec70d?auto=format&fit=crop&w=1200&q=80" alt="Stock photo (Unsplash)" loading="lazy" ></figure>
+      <figure><img src="https://images.unsplash.com/photo-1754321871548-61bdbc6f1506?auto=format&fit=crop&w=1200&q=80" alt="Stock photo (Unsplash)" loading="lazy" ></figure>
+      <figure><img src="https://images.unsplash.com/photo-1525906336592-11c866dd1d4a?auto=format&fit=crop&w=1200&q=80" alt="Stock photo (Unsplash)" loading="lazy" ></figure>
+    </div></section>
+  <section class="rev w" id="reviews">
+    <article><p>"They came out the same day for an estimate and the price was fair. Careful around the house the whole time."</p><b>Dana R.</b></article>
+    <article><p>"Two big oaks gone without a scratch on the fence, and every branch raked up before they left."</p><b>Luis M.</b></article>
+    <article><p>"Easy to schedule, on time, and the yard looked better than before they arrived."</p><b>Priya S.</b></article>
+    <a href="#" target="_blank" rel="noopener">Read more reviews</a>
+  </section>
+  <section class="go" id="go"><div class="w">
+    <div><h2>Got a tree problem?</h2><a class="a tel" href="tel:+15555550142">(555) 555-0142</a><p>Every day, 7 AM to 6 PM<br>120 Orchard Lane, Maple Ridge</p></div>
+    <form id="f">
+      <label>Name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label class="f">Address<input name="address" autocomplete="street-address"></label>
+      <label class="f">What do you need?<select name="job"><option>Tree removal</option><option>Trimming or limb removal</option><option>Stump grinding</option><option>Storm or fallen tree</option><option>Not sure, come take a look</option></select></label>
+      <label class="f">Details<textarea name="details" rows="3"></textarea></label>
+      <label class="f">Photo of the tree<input name="photo" type="file" accept="image/*"></label>
+      <button class="btn f" type="submit">Send request</button>
+      <small class="f">Preview form: nothing is sent. In a real build, requests would reach the business.</small>
+      <p class="ok f" role="status">Thanks! In a real build, the business would get this request.</p>
+    </form>
+  </div></section>
+</main>
+<footer><div class="w"><span>Ridgeline Tree Co. (fictional)</span><span>Concept design by Hamza Azeem.</span></div></footer>
+<nav class="bar off" aria-label="Quick contact"><a class="btn" href="tel:+15555550142">Call now</a></nav>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();this.querySelector('.ok').style.display='block'});
+</script>
+<script>
+// Phones: the floating call button starts hidden and shows only while the main call button and the quote form are off screen.
+(function () {
+  var bar = document.querySelector('.bar'), seen = new Set();
+  if (!('IntersectionObserver' in window)) { bar.classList.remove('off'); return; }
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      var visible = e.isIntersecting && (e.target.tagName === 'FORM' || e.intersectionRatio >= 0.5);
+      seen[visible ? 'add' : 'delete'](e.target);
+    });
+    bar.classList.toggle('off', seen.size > 0);
+  }, { threshold: [0, 0.5] });
+  io.observe(document.querySelector('main a[href^="tel:"]'));
+  io.observe(document.querySelector('form'));
+})();
+</script>
+</body>
+</html>
