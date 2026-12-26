@@ -10,7 +10,7 @@ function MoreConceptsCell({ count }: { count: number }) {
   if (!emptySmall && !emptyLarge) return null;
   const visibility = `hidden ${emptySmall ? "sm:flex" : "sm:hidden"} ${emptyLarge ? "lg:flex" : "lg:hidden"}`;
   return (
-    <li className={`${visibility} ${emptyLarge === 2 ? "lg:col-span-2" : ""}`}>
+    <li className={`min-w-0 ${visibility} ${emptyLarge === 2 ? "lg:col-span-2" : ""}`}>
       <Link
         href="/websites"
         className="group relative flex w-full flex-col justify-end gap-2 overflow-hidden rounded-2xl border border-dashed border-line-strong p-6 transition-colors hover:border-accent"
@@ -46,9 +46,9 @@ export function WebsiteExamples() {
         </Link>
       </div>
 
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {concepts.map((c) => (
-          <li key={c.slug}>
+          <li key={c.slug} className="min-w-0">
             <a
               href={`/concepts/${c.slug}`}
               target="_blank"
