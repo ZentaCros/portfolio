@@ -32,6 +32,8 @@ export type Gig = {
   title: string;
   blurb: string;
   proof?: string;
+  /** payment and ownership terms shown on the card, when they differ from pricingNote */
+  terms?: string;
   note?: string;
   tiers: [Tier, Tier, Tier];
 };
@@ -46,6 +48,9 @@ export const tierCode = (gig: Gig, tierIndex: number) => `${gig.code}-${TIER_LET
 const days = (n: number) => `${n}-day delivery`;
 const rev = (n: number) => `${n} revision${n === 1 ? "" : "s"}`;
 
+// Website packages (WEB-01 to WEB-05) are paid only after the client has seen the finished work.
+const payAfterYouSee = (thing: "site" | "app") => `You pay only after you've seen the finished ${thing} and are happy with it.`;
+const siteTerms = `${payAfterYouSee("site")} The web address is registered in your own name.`;
 const webNote = "I direct the design and build the code with AI coding tools; every page is tested on real phones. You own the code.";
 const videoNote = "I edit with Claude Code: it runs the cuts, captions and exports from my instructions, and I watch every edit before you get it.";
 
@@ -210,6 +215,7 @@ const categoryList: Category[] = [
         title: "One-page business website",
         blurb: "A fast, mobile-first page that turns a phone visitor into a call.",
         proof: "See the seven live concepts below",
+        terms: siteTerms,
         note: `${webNote} Optional care plan: $${salePrice(30)} a month (regular $30).`,
         tiers: [
           { name: "Basic", price: 250, summary: "One page, up to 5 sections", includes: ["From your text and photos", "Mobile-first layout", "Tap-to-call and HTTPS", "Deployed; you own the code"], delivery: days(4), revisions: rev(1) },
@@ -223,6 +229,7 @@ const categoryList: Category[] = [
         title: "Multi-page business website",
         blurb: "A full site for a growing business: a page per service, a blog and online booking.",
         proof: "Same build and phone testing as my seven live concepts",
+        terms: siteTerms,
         note: webNote,
         tiers: [
           { name: "Basic", price: 500, summary: "Up to 5 pages", includes: ["Home, services, about, gallery and contact", "Quote form and tap-to-call", "On-page SEO and LocalBusiness schema", "Deployed on your domain"], delivery: days(6), revisions: rev(2) },
@@ -235,6 +242,7 @@ const categoryList: Category[] = [
         code: "WEB-03",
         title: "Small online store",
         blurb: "Sell a small catalog online with secure card checkout.",
+        terms: siteTerms,
         note: "Payments run through your own Stripe account, so card fees go to Stripe, not me. Bigger catalogs are quoted from the nearest tier.",
         tiers: [
           { name: "Basic", price: 400, summary: "Up to 10 products", includes: ["Product pages with photos and prices", "Stripe checkout", "Mobile-first layout", "Deployed on your domain"], delivery: days(7), revisions: rev(2) },
@@ -248,6 +256,7 @@ const categoryList: Category[] = [
         title: "Custom web app with login and database",
         blurb: "A working tool for your team or customers: accounts, a database and the screens around them.",
         proof: "Like AskDoc AI and GreenWatch in my projects",
+        terms: `${payAfterYouSee("app")} The web address is registered in your own name.`,
         note: "Built in Next.js or FastAPI with a hosted database; hosting and database bills go to your own accounts. Bigger apps are quoted from the nearest tier.",
         tiers: [
           { name: "Basic", price: 400, summary: "One core feature, up to 3 screens", includes: ["Email login", "A database for one kind of record (add, edit, list)", "Works on phones", "Deployed, with source code and README"], delivery: days(7), revisions: rev(2) },
@@ -261,6 +270,7 @@ const categoryList: Category[] = [
         title: "Website redesign",
         blurb: "Your current site rebuilt to load fast, work on phones and make calling you easy.",
         proof: "Starts with my audit script, already run on 100 business websites",
+        terms: `${payAfterYouSee("site")} Your web address stays in your own name.`,
         note: webNote,
         tiers: [
           { name: "Basic", price: 300, summary: "Up to 3 pages rebuilt", includes: ["An audit of the current site first", "New mobile-first design", "Your content moved over", "Old links redirected"], delivery: days(5), revisions: rev(2) },
@@ -304,4 +314,4 @@ export function findByCode(code: string): { categoryIndex: number; gig: Gig; tie
 export const CUSTOM_CODE = "CUSTOM";
 
 export const pricingNote =
-  `Prices in US dollars. Launch offer: every package is ${discountLabel} its regular price while I build up reviews. Everything is done over chat and email, no calls needed. New clients pay half upfront and half on delivery.`;
+  `Prices in US dollars. Launch offer: every package is ${discountLabel} its regular price while I build up reviews. Everything is done over chat and email, no calls needed. Website packages (WEB-01 to WEB-05) are paid only after you've seen the finished work; for every other package, new clients pay half upfront and half on delivery.`;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/cta-band";
 import { PageHeader } from "@/components/page-header";
+import { WebsiteMaker } from "@/components/sections/website-maker";
 import { WebsiteList } from "@/components/sections/websites";
 
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ export default function WebsitesPage() {
           </p>
         }
       />
+      <WebsiteMaker />
       <WebsiteList />
       <CtaBand />
     </>

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { CopyButton } from "@/components/copy-button";
 import { CopyLink } from "@/components/copy-link";
-import { ArrowUpRight } from "@/components/icons";
+import { ArrowUpRight, CheckIcon } from "@/components/icons";
 import { discountLabel, findByCode, formatUsd, salePrice, tierCode, type Gig } from "@/data/services";
 import { packageMailto } from "@/lib/order-mail";
 
@@ -83,7 +83,17 @@ export function ServiceCard({ gig, email }: { gig: Gig; email: string }) {
             </li>
           ))}
         </ul>
-        {gig.note ? <p className="mt-auto pt-2 text-[0.6875rem] leading-snug text-faint">{gig.note}</p> : null}
+        {gig.terms || gig.note ? (
+          <div className="mt-auto grid gap-2 pt-2">
+            {gig.terms ? (
+              <p className="flex gap-2 rounded-lg border border-line bg-bg-2/60 px-3 py-2 text-xs leading-snug text-fg">
+                <CheckIcon className="mt-px size-3.5 shrink-0 text-accent-ink" />
+                {gig.terms}
+              </p>
+            ) : null}
+            {gig.note ? <p className="text-[0.6875rem] leading-snug text-faint">{gig.note}</p> : null}
+          </div>
+        ) : null}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
