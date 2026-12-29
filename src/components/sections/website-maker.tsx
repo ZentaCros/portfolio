@@ -20,7 +20,7 @@ export function WebsiteMaker() {
             <p className="label">Who builds these</p>
             <h2 className="mt-1.5 font-display text-[1.5rem] leading-tight">Hi, I&apos;m Hamza Azeem.</h2>
             <p className="mt-2 max-w-[44rem] text-[0.9375rem] leading-relaxed text-muted">
-              I design websites for small businesses, build them with AI coding tools and test every page on real phones.
+              I design websites for businesses, build them with AI coding tools and test every page on real phones.
               It all happens over chat and email, no calls needed. You see the finished site before you pay, and the web
               address is registered in your own name.
             </p>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   ...pagePreview({
     path: "/services",
     title: "Services and prices · Hamza Azeem",
-    description: `Fixed-price packages, ${discountLabel} as a launch offer: websites for small businesses, online stores, web apps, AI chatbots, dashboards, data work and video editing. Websites are paid only after you've seen the finished site.`,
+    description: `Fixed-price packages, ${discountLabel} as a launch offer: websites for businesses, online stores, web apps, AI chatbots, dashboards, data work and video editing. Websites are paid only after you've seen the finished site.`,
   }),
 };
 

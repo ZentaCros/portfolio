@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/websites" },
   ...pagePreview({
     path: "/websites",
-    title: "Websites for small businesses · Hamza Azeem",
+    title: "Websites for your business · Hamza Azeem",
     description:
-      "I design websites for small businesses. Open the live concept sites and try them on your phone. You pay only after you've seen your finished site.",
+      "I design websites for businesses. Open the live concept sites and try them on your phone. You pay only after you've seen your finished site.",
     image: {
-      url: "/images/preview-websites.jpg",
-      alt: "Hamza Azeem: websites for small businesses, made for phones. You pay only after you've seen your finished site. Three concept sites shown on phones.",
+      url: "/images/preview-websites-2.jpg",
+      alt: "Hamza Azeem: websites for your business, made for phones. You pay only after you've seen your finished site. Three concept sites shown on phones.",
     },
   }),
 };
